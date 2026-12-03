@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,6 +11,7 @@
 /* ==========================================
    ADS EMPIRE CORPORATION
    CORPORATE GIVEAWAYS ORDERING SYSTEM
+   PRODUCT IMAGE UPLOAD UPGRADE
    ========================================== */
 
 :root {
@@ -96,9 +96,7 @@ a {
     color: inherit;
 }
 
-/* ==========================================
-   HEADER AND COMPANY LOGO
-   ========================================== */
+/* HEADER AND COMPANY LOGO */
 
 header {
     background: white;
@@ -142,9 +140,7 @@ header {
     color: #087da1;
 }
 
-/* ==========================================
-   HERO SECTION
-   ========================================== */
+/* HERO SECTION */
 
 .hero {
     background: #101114;
@@ -226,9 +222,7 @@ section,
     color: var(--muted);
 }
 
-/* ==========================================
-   PRODUCT SEARCH AND FORM FIELDS
-   ========================================== */
+/* SEARCH AND FORM FIELDS */
 
 .toolbar {
     display: flex;
@@ -279,9 +273,7 @@ label textarea {
     margin-top: 5px;
 }
 
-/* ==========================================
-   PRODUCT CATALOG
-   ========================================== */
+/* PRODUCT CATALOG */
 
 .grid {
     display: grid;
@@ -363,9 +355,7 @@ label textarea {
     flex: 0 0 auto;
 }
 
-/* ==========================================
-   ORDERING STEPS
-   ========================================== */
+/* ORDERING STEPS */
 
 .steps {
     display: grid;
@@ -408,9 +398,7 @@ label textarea {
     margin-top: 16px;
 }
 
-/* ==========================================
-   QUOTE CART
-   ========================================== */
+/* QUOTE CART */
 
 .cartline {
     padding: 15px 0;
@@ -441,9 +429,7 @@ label textarea {
     display: none !important;
 }
 
-/* ==========================================
-   PRODUCT CUSTOMIZATION DIALOG
-   ========================================== */
+/* PRODUCT CUSTOMIZATION DIALOG */
 
 dialog {
     border: 0;
@@ -459,9 +445,7 @@ dialog::backdrop {
     background: #0008;
 }
 
-/* ==========================================
-   FOOTER
-   ========================================== */
+/* FOOTER */
 
 footer {
     background: #101114;
@@ -474,9 +458,7 @@ footer strong {
     color: white;
 }
 
-/* ==========================================
-   STAFF DASHBOARD TABLE
-   ========================================== */
+/* STAFF DASHBOARD TABLE */
 
 .tablewrap {
     overflow: auto;
@@ -524,9 +506,7 @@ tbody tr:hover {
     font-size: 13px;
 }
 
-/* ==========================================
-   DASHBOARD STATISTICS
-   ========================================== */
+/* DASHBOARD STATISTICS */
 
 .stats {
     display: grid;
@@ -589,9 +569,7 @@ tbody tr:hover {
     margin: 5px 0 0;
 }
 
-/* ==========================================
-   CUSTOMER ARTWORK SECTION
-   ========================================== */
+/* CUSTOMER ARTWORK */
 
 .artwork-box {
     margin-top: 12px;
@@ -650,8 +628,96 @@ tbody tr:hover {
 }
 
 /* ==========================================
-   TABLET RESPONSIVE DESIGN
+   PRODUCT IMAGE UPLOAD
    ========================================== */
+
+.image-upload {
+    margin: 4px 0 18px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafbfc;
+}
+
+.image-upload h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.image-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 12px;
+    border: 2px dashed #b9c4ce;
+    border-radius: 10px;
+    text-align: center;
+    background: white;
+    transition: border-color .18s, background .18s;
+}
+
+.image-drop.dragover {
+    border-color: var(--cyan);
+    background: #eaf8fc;
+}
+
+.image-drop p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.image-drop input {
+    max-width: 420px;
+    font-size: 13px;
+}
+
+.image-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.image-preview img {
+    width: 120px;
+    height: 100px;
+    object-fit: contain;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.image-preview .muted {
+    overflow-wrap: anywhere;
+    flex: 1;
+    min-width: 120px;
+}
+
+.image-preview button {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.product-mini {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    flex: none;
+}
+
+.product-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* TABLET RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
 
@@ -666,9 +732,7 @@ tbody tr:hover {
 
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE DESIGN
-   ========================================== */
+/* MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 650px) {
 
@@ -755,25 +819,24 @@ tbody tr:hover {
 }
 
 </style>
-
 </head>
 
 <body>
 
-<!-- ==========================================
-     WEBSITE HEADER
-     ========================================== -->
+<!-- WEBSITE HEADER -->
 
 <header>
 
     <div class="nav">
 
         <a href="#home">
+
             <img
                 class="logo"
                 src="logo.png"
                 alt="ADS Empire Corporation official logo"
             >
+
         </a>
 
         <nav class="links">
@@ -798,13 +861,9 @@ tbody tr:hover {
 
 <div id="modeNotice" class="notice" role="status"></div>
 
-<!-- ==========================================
-     CUSTOMER WEBSITE
-     ========================================== -->
+<!-- CUSTOMER WEBSITE -->
 
 <main id="store">
-
-    <!-- HERO SECTION -->
 
     <section class="hero" id="home">
 
@@ -823,9 +882,11 @@ tbody tr:hover {
             </p>
 
             <a href="#products">
+
                 <button class="primary">
                     Browse Products →
                 </button>
+
             </a>
 
         </div>
@@ -858,7 +919,11 @@ tbody tr:hover {
                 id="category"
                 aria-label="Product category"
             >
-                <option value="">All categories</option>
+
+                <option value="">
+                    All categories
+                </option>
+
             </select>
 
         </div>
@@ -880,23 +945,35 @@ tbody tr:hover {
         <div class="steps">
 
             <div class="step">
+
                 <b>01 — Browse</b>
+
                 <p>Choose your products.</p>
+
             </div>
 
             <div class="step">
+
                 <b>02 — Customize</b>
+
                 <p>Specify quantity and branding.</p>
+
             </div>
 
             <div class="step">
+
                 <b>03 — Request a quote</b>
+
                 <p>Submit your project requirements.</p>
+
             </div>
 
             <div class="step">
+
                 <b>04 — Confirm</b>
+
                 <p>Our team contacts you with a quotation.</p>
+
             </div>
 
         </div>
@@ -925,21 +1002,27 @@ tbody tr:hover {
                 <div class="row">
 
                     <label>
+
                         Full name
+
                         <input
                             name="name"
                             required
                             maxlength="120"
                         >
+
                     </label>
 
                     <label>
+
                         Company
+
                         <input
                             name="company"
                             required
                             maxlength="160"
                         >
+
                     </label>
 
                 </div>
@@ -947,23 +1030,29 @@ tbody tr:hover {
                 <div class="row">
 
                     <label>
+
                         Email
+
                         <input
                             name="email"
                             type="email"
                             required
                             maxlength="200"
                         >
+
                     </label>
 
                     <label>
+
                         Mobile number
+
                         <input
                             name="phone"
                             type="tel"
                             required
                             maxlength="40"
                         >
+
                     </label>
 
                 </div>
@@ -971,19 +1060,26 @@ tbody tr:hover {
                 <div class="row">
 
                     <label>
+
                         Required date
+
                         <input
                             name="deadline"
                             type="date"
                         >
+
                     </label>
 
                     <label>
+
                         Fulfillment
 
                         <select name="fulfillment">
+
                             <option>Pickup</option>
+
                             <option>Delivery</option>
+
                         </select>
 
                     </label>
@@ -1107,6 +1203,7 @@ tbody tr:hover {
         <form id="loginForm">
 
             <label>
+
                 Email
 
                 <input
@@ -1114,9 +1211,11 @@ tbody tr:hover {
                     type="email"
                     required
                 >
+
             </label>
 
             <label>
+
                 Password
 
                 <input
@@ -1124,6 +1223,7 @@ tbody tr:hover {
                     type="password"
                     required
                 >
+
             </label>
 
             <button>Sign in</button>
@@ -1152,11 +1252,7 @@ tbody tr:hover {
 
         </div>
 
-        <!-- DASHBOARD STATISTICS -->
-
         <div class="stats" id="stats"></div>
-
-        <!-- ADMIN NAVIGATION -->
 
         <div class="adminnav">
 
@@ -1194,6 +1290,8 @@ tbody tr:hover {
 
                 <input type="hidden" name="id">
 
+                <input type="hidden" name="image_url">
+
                 <div class="row">
 
                     <label>
@@ -1229,38 +1327,92 @@ tbody tr:hover {
                     <textarea
                         name="description"
                         maxlength="1000"
+                        rows="3"
                     ></textarea>
 
                 </label>
 
-                <div class="row">
+                <label>
 
-                    <label>
+                    Minimum quantity
 
-                        Minimum quantity
+                    <input
+                        name="moq"
+                        type="number"
+                        min="1"
+                        max="100000"
+                        required
+                        value="50"
+                    >
+
+                </label>
+
+                <!-- PRODUCT IMAGE UPLOAD -->
+
+                <div class="image-upload">
+
+                    <h4>Product image</h4>
+
+                    <div class="image-drop" id="imageDrop">
+
+                        <strong>
+                            Drag and drop a product photo here
+                        </strong>
+
+                        <p>
+                            Or select a file from your computer
+                            or mobile phone.
+                        </p>
 
                         <input
-                            name="moq"
-                            type="number"
-                            min="1"
-                            max="100000"
-                            required
-                            value="50"
+                            id="productImage"
+                            type="file"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            aria-label="Select product image"
                         >
 
-                    </label>
+                        <p>
+                            JPG, PNG or WEBP · Maximum 3 MB
+                        </p>
 
-                    <label>
+                    </div>
 
-                        Image HTTPS URL
+                    <div
+                        class="image-preview"
+                        id="imagePreview"
+                        hidden
+                    >
 
-                        <input
-                            name="image_url"
-                            type="url"
-                            placeholder="https://..."
+                        <img
+                            id="previewPhoto"
+                            alt="Product image preview"
                         >
 
-                    </label>
+                        <div class="muted">
+
+                            <strong id="previewName"></strong>
+
+                            <div>Product image preview</div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="removeImage"
+                            class="outline"
+                        >
+
+                            Remove image
+
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="imageStatus"
+                        class="status"
+                        role="status"
+                    ></div>
 
                 </div>
 
@@ -1278,7 +1430,7 @@ tbody tr:hover {
 
                 <div class="row">
 
-                    <button>
+                    <button type="submit">
                         Save product
                     </button>
 
@@ -1287,7 +1439,9 @@ tbody tr:hover {
                         id="resetProduct"
                         class="outline"
                     >
+
                         Clear
+
                     </button>
 
                 </div>
@@ -1318,9 +1472,7 @@ tbody tr:hover {
 
 </section>
 
-<!-- ==========================================
-     WEBSITE FOOTER
-     ========================================== -->
+<!-- WEBSITE FOOTER -->
 
 <footer>
 
@@ -1333,9 +1485,7 @@ tbody tr:hover {
 
 </footer>
 
-<!-- ==========================================
-     PRODUCT CUSTOMIZATION DIALOG
-     ========================================== -->
+<!-- PRODUCT CUSTOMIZATION DIALOG -->
 
 <dialog id="productDialog">
 
@@ -1348,7 +1498,9 @@ tbody tr:hover {
             id="closeDialog"
             aria-label="Close"
         >
+
             ×
+
         </button>
 
     </div>
@@ -1390,10 +1542,15 @@ tbody tr:hover {
             <select name="branding">
 
                 <option>Recommend a method</option>
+
                 <option>Screen printing</option>
+
                 <option>Laser engraving</option>
+
                 <option>UV printing</option>
+
                 <option>Embroidery</option>
+
                 <option>Other</option>
 
             </select>
@@ -1422,75 +1579,117 @@ tbody tr:hover {
 
 <!-- ==========================================
      APPLICATION JAVASCRIPT
-     Existing API and database logic retained.
-     Live deployment testing is still required.
+
+     Requires the matching upgraded
+     api/ordering.js backend.
+
+     No additional database migration required.
+     Live upload and authorization testing
+     must be completed before public launch.
+
+     Removed/replaced product images remain
+     in Supabase Storage.
      ========================================== -->
 
 <script>
 
 'use strict';
 
-/* ==========================================
-   SYSTEM CONFIGURATION
-   ========================================== */
+/* SYSTEM CONFIGURATION */
 
 const DEMO = false;
 
 const API = '/api/ordering';
 
 const statuses = [
+
     'Request Received',
+
     'For Quotation',
+
     'Quotation Sent',
+
     'Order Confirmed',
+
     'For Production',
+
     'Ready for Pickup / Delivery',
+
     'Completed',
+
     'Cancelled'
+
 ];
 
 const sample = [
+
     ['Tumblers', 'Drinkware', 50],
+
     ['Ceramic Mugs', 'Drinkware', 50],
+
     ['Canvas Tote Bags', 'Bags', 100],
+
     ['Corporate Polo Shirts', 'Apparel', 50],
+
     ['Executive Notebooks', 'Office Supplies', 50],
+
     ['Customized Pens', 'Office Supplies', 100],
+
     ['Foldable Umbrellas', 'Accessories', 50],
+
     ['Executive Gift Sets', 'Gift Sets', 30]
+
 ];
 
 let products = sample.map((p, i) => ({
+
     id: 'demo-' + i,
+
     name: p[0],
+
     category: p[1],
+
     moq: p[2],
+
     description:
         'Customized branding available. Request a quotation for final specifications.',
+
     image_url: '',
+
     active: true
+
 }));
 
 let requests = [];
+
 let cart = [];
+
 let selected = null;
+
 let staff = false;
 
-/* ==========================================
-   HELPER FUNCTIONS
-   ========================================== */
+/* HELPER FUNCTIONS */
 
 const $ = id => document.getElementById(id);
 
 const esc = v => String(v ?? '').replace(
+
     /[&<>"']/g,
+
     c => ({
+
         '&': '&amp;',
+
         '<': '&lt;',
+
         '>': '&gt;',
+
         '"': '&quot;',
+
         "'": '&#39;'
+
     }[c])
+
 );
 
 const uid = () => crypto.randomUUID();
@@ -1522,32 +1721,47 @@ function message(id, text, error = false) {
 
 }
 
-/* ==========================================
-   BACKEND API CONNECTION
-   ========================================== */
+/* BACKEND API CONNECTION */
 
 async function api(action, body) {
 
     const r = await fetch(
+
         API + '?action=' + encodeURIComponent(action),
+
         {
-            method: body === undefined ? 'GET' : 'POST',
+
+            method:
+                body === undefined ? 'GET' : 'POST',
 
             credentials: 'same-origin',
 
             ...(
+
                 body instanceof FormData
+
                     ? { body }
+
                     : body === undefined
+
                         ? {}
+
                         : {
+
                             headers: {
+
                                 'Content-Type': 'application/json'
+
                             },
+
                             body: JSON.stringify(body)
+
                         }
+
             )
+
         }
+
     );
 
     const data = await r.json();
@@ -1555,8 +1769,11 @@ async function api(action, body) {
     if (!r.ok) {
 
         throw Error(
+
             data.error ||
+
             ('Request failed (' + r.status + ').')
+
         );
 
     }
@@ -1565,30 +1782,33 @@ async function api(action, body) {
 
 }
 
-/* ==========================================
-   PRODUCT CATEGORIES
-   ========================================== */
+/* PRODUCT CATEGORIES */
 
 function categories() {
 
     const old = $('category').value;
 
     $('category').innerHTML =
+
         '<option value="">All categories</option>' +
 
         [
+
             ...new Set(
+
                 products
+
                     .filter(p => p.active)
+
                     .map(p => p.category)
+
             )
+
         ]
 
         .sort()
 
-        .map(c => `
-            <option>${esc(c)}</option>
-        `)
+        .map(c => `<option>${esc(c)}</option>`)
 
         .join('');
 
@@ -1598,9 +1818,7 @@ function categories() {
 
 }
 
-/* ==========================================
-   RENDER PRODUCT CATALOG
-   ========================================== */
+/* PRODUCT CATALOG */
 
 function renderCatalog() {
 
@@ -1615,13 +1833,19 @@ function renderCatalog() {
         (!c || p.category === c) &&
 
         [
+
             p.name,
+
             p.category,
+
             p.description
+
         ]
 
         .join(' ')
+
         .toLowerCase()
+
         .includes(q)
 
     );
@@ -1633,47 +1857,75 @@ function renderCatalog() {
             <article class="card">
 
                 ${
+
                     safeURL(p.image_url)
 
                     ? `
+
                         <img
+
                             class="product-photo"
+
                             src="${esc(safeURL(p.image_url))}"
+
                             alt="${esc(p.name)}"
+
                             loading="lazy"
+
                         >
+
                     `
 
                     : `
+
                         <div class="placeholder">
+
                             ${esc(p.category)}
+
                             <br>
+
                             Product photo pending
+
                         </div>
+
                     `
+
                 }
 
                 <span class="tag">
+
                     ${esc(p.category)}
+
                 </span>
 
                 <h3>
+
                     ${esc(p.name)}
+
                 </h3>
 
                 <span class="muted">
+
                     ${esc(p.description)}
+
                 </span>
 
                 <b>
+
                     MOQ: ${esc(p.moq)} pcs
+
                 </b>
 
                 <button
+
                     class="primary"
+
                     data-add="${esc(p.id)}"
+
                 >
+
                     Customize & add to quote
+
                 </button>
 
             </article>
@@ -1684,13 +1936,12 @@ function renderCatalog() {
 
 }
 
-/* ==========================================
-   RENDER QUOTE CART
-   ========================================== */
+/* QUOTE CART */
 
 function renderCart() {
 
     $('cartButton').textContent =
+
         `Quote Cart (${cart.length})`;
 
     $('cartItems').innerHTML = cart.length
@@ -1716,16 +1967,23 @@ function renderCart() {
                         </div>
 
                         <div>
+
                             ${esc(i.notes)}
+
                         </div>
 
                     </div>
 
                     <button
+
                         class="outline"
+
                         data-remove="${k}"
+
                     >
+
                         Remove
+
                     </button>
 
                 </div>
@@ -1751,19 +2009,21 @@ function showCart() {
     renderCart();
 
     $('cart').scrollIntoView({
+
         behavior: 'smooth'
+
     });
 
 }
 
-/* ==========================================
-   WEBSITE NAVIGATION
-   ========================================== */
+/* WEBSITE NAVIGATION */
 
 document
 
     .querySelectorAll(
+
         'header a[href^="#"]:not(#adminLink)'
+
     )
 
     .forEach(a =>
@@ -1784,9 +2044,7 @@ $('category').onchange = renderCatalog;
 
 $('cartButton').onclick = showCart;
 
-/* ==========================================
-   PRODUCT CUSTOMIZATION
-   ========================================== */
+/* PRODUCT CUSTOMIZATION */
 
 $('catalog').onclick = e => {
 
@@ -1795,7 +2053,9 @@ $('catalog').onclick = e => {
     if (!b) return;
 
     selected = products.find(
+
         p => p.id === b.dataset.add
+
     );
 
     if (!selected) return;
@@ -1807,9 +2067,11 @@ $('catalog').onclick = e => {
     $('customForm').reset();
 
     $('customForm').elements.quantity.min =
+
         selected.moq;
 
     $('customForm').elements.quantity.value =
+
         selected.moq;
 
     $('productDialog').showModal();
@@ -1829,7 +2091,9 @@ $('customForm').onsubmit = e => {
     if (!selected) return;
 
     const d = Object.fromEntries(
+
         new FormData(e.target)
+
     );
 
     cart.push({
@@ -1854,9 +2118,7 @@ $('customForm').onsubmit = e => {
 
 };
 
-/* ==========================================
-   REMOVE CART ITEM
-   ========================================== */
+/* REMOVE CART ITEM */
 
 $('cartItems').onclick = e => {
 
@@ -1865,8 +2127,11 @@ $('cartItems').onclick = e => {
     if (b) {
 
         cart.splice(
+
             Number(b.dataset.remove),
+
             1
+
         );
 
         renderCart();
@@ -1875,9 +2140,7 @@ $('cartItems').onclick = e => {
 
 };
 
-/* ==========================================
-   SUBMIT CUSTOMER ORDER REQUEST
-   ========================================== */
+/* SUBMIT CUSTOMER ORDER REQUEST */
 
 $('requestForm').onsubmit = async e => {
 
@@ -1896,21 +2159,31 @@ $('requestForm').onsubmit = async e => {
         file.size &&
 
         (
+
             file.size > 3 * 1024 * 1024 ||
 
             ![
+
                 'application/pdf',
+
                 'image/png',
+
                 'image/jpeg'
+
             ].includes(file.type)
+
         )
 
     ) {
 
         message(
+
             'requestStatus',
+
             'Choose a PDF, PNG or JPEG under 3 MB.',
+
             true
+
         );
 
         return;
@@ -1928,7 +2201,9 @@ $('requestForm').onsubmit = async e => {
         if (DEMO) {
 
             ref =
+
                 'DEMO-' +
+
                 uid().slice(0, 8).toUpperCase();
 
             const d = Object.fromEntries(fd);
@@ -1944,7 +2219,9 @@ $('requestForm').onsubmit = async e => {
                 reference: ref,
 
                 items: cart.map(x => ({
+
                     ...x
+
                 })),
 
                 artwork_name: file.name || '',
@@ -1958,8 +2235,11 @@ $('requestForm').onsubmit = async e => {
         } else {
 
             fd.set(
+
                 'items',
+
                 JSON.stringify(cart)
+
             );
 
             const result = await api('submit', fd);
@@ -1981,11 +2261,13 @@ $('requestForm').onsubmit = async e => {
             'requestStatus',
 
             (
+
                 DEMO
 
                 ? 'Demo request recorded in this browser tab only: '
 
                 : 'Request received: '
+
             )
 
             + ref
@@ -1997,9 +2279,13 @@ $('requestForm').onsubmit = async e => {
     } catch (err) {
 
         message(
+
             'requestStatus',
+
             err.message,
+
             true
+
         );
 
     } finally {
@@ -2010,9 +2296,7 @@ $('requestForm').onsubmit = async e => {
 
 };
 
-/* ==========================================
-   OPEN STAFF DASHBOARD
-   ========================================== */
+/* OPEN STAFF DASHBOARD */
 
 function openAdmin() {
 
@@ -2048,9 +2332,7 @@ $('backStore').onclick = () => {
 
 };
 
-/* ==========================================
-   STAFF AUTHENTICATION
-   ========================================== */
+/* STAFF AUTHENTICATION */
 
 $('loginForm').onsubmit = async e => {
 
@@ -2059,9 +2341,13 @@ $('loginForm').onsubmit = async e => {
     if (DEMO) {
 
         message(
+
             'loginStatus',
+
             'Demo only. Use the preview button instead.',
+
             true
+
         );
 
         return;
@@ -2075,7 +2361,9 @@ $('loginForm').onsubmit = async e => {
             'login',
 
             Object.fromEntries(
+
                 new FormData(e.target)
+
             )
 
         );
@@ -2089,18 +2377,20 @@ $('loginForm').onsubmit = async e => {
     } catch (err) {
 
         message(
+
             'loginStatus',
+
             err.message,
+
             true
+
         );
 
     }
 
 };
 
-/* ==========================================
-   STAFF LOGOUT
-   ========================================== */
+/* STAFF LOGOUT */
 
 $('logout').onclick = async () => {
 
@@ -2129,18 +2419,20 @@ $('logout').onclick = async () => {
     } catch (err) {
 
         message(
+
             'adminStatus',
+
             err.message,
+
             true
+
         );
 
     }
 
 };
 
-/* ==========================================
-   RENDER STAFF DASHBOARD
-   ========================================== */
+/* RENDER STAFF DASHBOARD */
 
 async function renderAdmin() {
 
@@ -2164,42 +2456,56 @@ async function renderAdmin() {
 
             : 'Authenticated staff';
 
-        /* DASHBOARD STATISTICS */
-
         $('stats').innerHTML = [
 
             [
+
                 'Total requests',
+
                 requests.length
+
             ],
 
             [
+
                 'For quotation',
 
                 requests.filter(r =>
 
                     [
+
                         'Request Received',
+
                         'For Quotation'
+
                     ].includes(r.status)
 
                 ).length
+
             ],
 
             [
+
                 'Production',
 
                 requests.filter(
+
                     r => r.status === 'For Production'
+
                 ).length
+
             ],
 
             [
+
                 'Completed',
 
                 requests.filter(
+
                     r => r.status === 'Completed'
+
                 ).length
+
             ]
 
         ].map(([n, v]) => `
@@ -2245,7 +2551,9 @@ async function renderAdmin() {
                                 <td>
 
                                     <b>
+
                                         ${esc(r.reference)}
+
                                     </b>
 
                                     <br>
@@ -2271,10 +2579,15 @@ async function renderAdmin() {
                                     ${(r.items || []).map(i => `
 
                                         ${esc(i.name)}
+
                                         ×
+
                                         ${esc(i.quantity)}
+
                                         —
+
                                         ${esc(i.branding)},
+
                                         ${esc(i.color)}
 
                                         <br>
@@ -2286,7 +2599,9 @@ async function renderAdmin() {
                                     <br>
 
                                     ${esc(r.deadline)}
+
                                     ·
+
                                     ${esc(r.fulfillment)}
 
                                     <br>
@@ -2302,9 +2617,13 @@ async function renderAdmin() {
                                             <div class="artwork-filename">
 
                                                 📎
+
                                                 ${esc(
+
                                                     r.artwork_name ||
+
                                                     'Customer artwork'
+
                                                 )}
 
                                             </div>
@@ -2312,10 +2631,15 @@ async function renderAdmin() {
                                             <div class="artwork-actions">
 
                                                 <a
+
                                                     class="artwork-view"
+
                                                     href="/api/ordering?action=artwork&id=${encodeURIComponent(r.id)}"
+
                                                     target="_blank"
+
                                                     rel="noopener noreferrer"
+
                                                 >
 
                                                     View Artwork
@@ -2323,8 +2647,11 @@ async function renderAdmin() {
                                                 </a>
 
                                                 <a
+
                                                     class="artwork-download"
+
                                                     href="/api/ordering?action=artwork&id=${encodeURIComponent(r.id)}&download=1"
+
                                                 >
 
                                                     Download
@@ -2350,16 +2677,23 @@ async function renderAdmin() {
                                 <td>
 
                                     <select
+
                                         aria-label="Order status"
+
                                         data-status="${esc(r.id)}"
+
                                     >
 
                                         ${statuses.map(s => `
 
                                             <option
+
                                                 ${s === r.status
+
                                                     ? 'selected'
+
                                                     : ''}
+
                                             >
 
                                                 ${esc(s)}
@@ -2414,11 +2748,39 @@ async function renderAdmin() {
 
                             <td>
 
-                                ${esc(p.name)}
+                                <div class="product-list-item">
 
-                                <br>
+                                    ${safeURL(p.image_url) ? `
 
-                                ${esc(p.category)}
+                                        <img
+
+                                            class="product-mini"
+
+                                            src="${esc(safeURL(p.image_url))}"
+
+                                            alt=""
+
+                                            loading="lazy"
+
+                                        >
+
+                                    ` : ''}
+
+                                    <div>
+
+                                        ${esc(p.name)}
+
+                                        <br>
+
+                                        <span class="muted">
+
+                                            ${esc(p.category)}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
 
                             </td>
 
@@ -2431,7 +2793,9 @@ async function renderAdmin() {
                             <td>
 
                                 ${p.active
+
                                     ? 'Available'
+
                                     : 'Archived'}
 
                             </td>
@@ -2439,8 +2803,11 @@ async function renderAdmin() {
                             <td>
 
                                 <button
+
                                     class="outline"
+
                                     data-edit="${esc(p.id)}"
+
                                 >
 
                                     Edit
@@ -2504,11 +2871,15 @@ async function renderAdmin() {
                             <tr>
 
                                 <td>
+
                                     ${esc(r.name)}
+
                                 </td>
 
                                 <td>
+
                                     ${esc(r.company)}
+
                                 </td>
 
                                 <td>
@@ -2536,18 +2907,20 @@ async function renderAdmin() {
     } catch (err) {
 
         message(
+
             'adminStatus',
+
             err.message,
+
             true
+
         );
 
     }
 
 }
 
-/* ==========================================
-   UPDATE ORDER STATUS
-   ========================================== */
+/* UPDATE ORDER STATUS */
 
 $('orders').onchange = async e => {
 
@@ -2560,7 +2933,9 @@ $('orders').onchange = async e => {
         if (DEMO) {
 
             const r = requests.find(
+
                 r => r.id === s.dataset.status
+
             );
 
             if (r) r.status = s.value;
@@ -2582,9 +2957,13 @@ $('orders').onchange = async e => {
     } catch (err) {
 
         message(
+
             'adminStatus',
+
             err.message,
+
             true
+
         );
 
         renderAdmin();
@@ -2593,9 +2972,7 @@ $('orders').onchange = async e => {
 
 };
 
-/* ==========================================
-   ADMIN TAB NAVIGATION
-   ========================================== */
+/* ADMIN TAB NAVIGATION */
 
 document.querySelector('.adminnav').onclick = e => {
 
@@ -2606,14 +2983,19 @@ document.querySelector('.adminnav').onclick = e => {
         for (
 
             const tab of [
+
                 'requests',
+
                 'manage',
+
                 'customers'
+
             ]
 
         ) {
 
             $(tab + 'Tab').hidden =
+
                 tab !== b.dataset.tab;
 
         }
@@ -2623,20 +3005,246 @@ document.querySelector('.adminnav').onclick = e => {
 };
 
 /* ==========================================
-   EDIT PRODUCT
+   PRODUCT IMAGE UPLOAD FUNCTIONS
    ========================================== */
+
+let pendingImage = null;
+
+let previewObjectURL = null;
+
+let savingProduct = false;
+
+/* IMAGE PREVIEW */
+
+function showProductImage(url, label) {
+
+    if (previewObjectURL) {
+
+        URL.revokeObjectURL(previewObjectURL);
+
+    }
+
+    previewObjectURL = null;
+
+    if (!url) {
+
+        $('previewPhoto').removeAttribute('src');
+
+        $('imagePreview').hidden = true;
+
+        $('previewName').textContent = '';
+
+        return;
+
+    }
+
+    if (url instanceof File) {
+
+        previewObjectURL = URL.createObjectURL(url);
+
+        $('previewPhoto').src = previewObjectURL;
+
+    } else {
+
+        $('previewPhoto').src = url;
+
+    }
+
+    $('previewName').textContent = label;
+
+    $('imagePreview').hidden = false;
+
+}
+
+/* VALIDATE SELECTED IMAGE */
+
+function selectProductImage(file) {
+
+    if (!file || savingProduct) return;
+
+    if (
+
+        ![
+
+            'image/jpeg',
+
+            'image/png',
+
+            'image/webp'
+
+        ].includes(file.type)
+
+        ||
+
+        !file.size
+
+        ||
+
+        file.size > 3 * 1024 * 1024
+
+    ) {
+
+        $('productImage').value = '';
+
+        message(
+
+            'imageStatus',
+
+            'Choose a JPG, PNG or WEBP image up to 3 MB.',
+
+            true
+
+        );
+
+        return;
+
+    }
+
+    pendingImage = file;
+
+    showProductImage(file, file.name);
+
+    message(
+
+        'imageStatus',
+
+        'Image selected. Click Save product to upload it.'
+
+    );
+
+}
+
+/* FILE INPUT */
+
+$('productImage').onchange = e => {
+
+    selectProductImage(e.target.files[0]);
+
+};
+
+/* DRAG AND DROP */
+
+const dropZone = $('imageDrop');
+
+for (
+
+    const event of [
+
+        'dragenter',
+
+        'dragover'
+
+    ]
+
+) {
+
+    dropZone.addEventListener(event, e => {
+
+        e.preventDefault();
+
+        if (!savingProduct) {
+
+            dropZone.classList.add('dragover');
+
+        }
+
+    });
+
+}
+
+for (
+
+    const event of [
+
+        'dragleave',
+
+        'drop'
+
+    ]
+
+) {
+
+    dropZone.addEventListener(event, e => {
+
+        e.preventDefault();
+
+        dropZone.classList.remove('dragover');
+
+    });
+
+}
+
+dropZone.addEventListener('drop', e => {
+
+    if (!savingProduct) {
+
+        $('productImage').value = '';
+
+        selectProductImage(e.dataTransfer.files[0]);
+
+    }
+
+});
+
+/* REMOVE PRODUCT IMAGE */
+
+$('removeImage').onclick = () => {
+
+    if (savingProduct) return;
+
+    pendingImage = null;
+
+    $('productImage').value = '';
+
+    $('productForm').elements.image_url.value = '';
+
+    showProductImage(null, '');
+
+    message(
+
+        'imageStatus',
+
+        'Image will be removed from the product when saved.'
+
+    );
+
+};
+
+/* RESET PRODUCT FORM */
+
+function resetProductForm() {
+
+    $('productForm').reset();
+
+    $('productForm').elements.id.value = '';
+
+    $('productForm').elements.image_url.value = '';
+
+    pendingImage = null;
+
+    showProductImage(null, '');
+
+    $('imageStatus').textContent = '';
+
+}
+
+/* EDIT EXISTING PRODUCT */
 
 $('manageList').onclick = e => {
 
     const b = e.target.closest('[data-edit]');
 
-    if (!b || !staff) return;
+    if (!b || !staff || savingProduct) return;
 
     const p = products.find(
+
         p => p.id === b.dataset.edit
+
     );
 
     if (!p) return;
+
+    resetProductForm();
 
     const f = $('productForm');
 
@@ -2666,6 +3274,16 @@ $('manageList').onclick = e => {
 
     f.elements.active.checked = p.active;
 
+    showProductImage(
+
+        safeURL(p.image_url),
+
+        'Current product image'
+
+    );
+
+    $('adminStatus').textContent = '';
+
     f.scrollIntoView({
 
         behavior: 'smooth'
@@ -2674,35 +3292,37 @@ $('manageList').onclick = e => {
 
 };
 
-/* ==========================================
-   RESET PRODUCT FORM
-   ========================================== */
+/* CLEAR PRODUCT FORM */
 
 $('resetProduct').onclick = () => {
 
-    $('productForm').reset();
+    if (!savingProduct) {
 
-    $('productForm').elements.id.value = '';
+        resetProductForm();
+
+    }
 
 };
 
 /* ==========================================
-   SAVE PRODUCT
+   SAVE PRODUCT AND UPLOAD PRODUCT IMAGE
    ========================================== */
 
 $('productForm').onsubmit = async e => {
 
     e.preventDefault();
 
-    if (!staff) return;
+    if (!staff || savingProduct) return;
 
     const f = e.target;
 
     const d = Object.fromEntries(
+
         new FormData(f)
+
     );
 
-    const p = {
+    const product = {
 
         ...d,
 
@@ -2716,9 +3336,9 @@ $('productForm').onsubmit = async e => {
 
     if (
 
-        p.image_url &&
+        product.image_url &&
 
-        !safeURL(p.image_url)
+        !safeURL(product.image_url)
 
     ) {
 
@@ -2726,7 +3346,7 @@ $('productForm').onsubmit = async e => {
 
             'adminStatus',
 
-            'Use a valid HTTPS image URL.',
+            'Invalid existing image URL.',
 
             true
 
@@ -2736,39 +3356,124 @@ $('productForm').onsubmit = async e => {
 
     }
 
+    savingProduct = true;
+
+    /* Retain product ID if a retry is needed */
+
+    f.elements.id.value = product.id;
+
+    const controls = [
+
+        ...f.querySelectorAll(
+
+            'button,input,textarea,select'
+
+        )
+
+    ];
+
+    const oldDisabled = controls.map(
+
+        c => c.disabled
+
+    );
+
+    controls.forEach(
+
+        c => c.disabled = true
+
+    );
+
+    const btn = f.querySelector(
+
+        'button:not([type="button"])'
+
+    );
+
+    const oldText = btn.textContent;
+
+    btn.textContent = 'Saving product…';
+
+    message(
+
+        'adminStatus',
+
+        'Saving product…'
+
+    );
+
     try {
 
         if (DEMO) {
 
+            if (pendingImage) {
+
+                throw Error(
+
+                    'Image uploads require the live backend.'
+
+                );
+
+            }
+
             const i = products.findIndex(
-                x => x.id === p.id
+
+                x => x.id === product.id
+
             );
 
             if (i >= 0) {
 
-                products[i] = p;
+                products[i] = product;
 
             } else {
 
-                products.push(p);
+                products.push(product);
 
             }
 
+        } else if (pendingImage) {
+
+            /* Upload image and product data */
+
+            const payload = new FormData();
+
+            payload.set(
+
+                'product',
+
+                JSON.stringify(product)
+
+            );
+
+            payload.set(
+
+                'image',
+
+                pendingImage
+
+            );
+
+            await api('product', payload);
+
         } else {
 
-            await api('product', p);
+            /* Save product without a new image */
+
+            await api('product', product);
 
         }
 
-        $('resetProduct').click();
+        resetProductForm();
 
-        categories();
-
-        renderAdmin();
+        await renderAdmin();
 
         message(
+
             'adminStatus',
-            'Product saved.'
+
+            'Product saved successfully.'
+
         );
 
     } catch (err) {
@@ -2782,6 +3487,18 @@ $('productForm').onsubmit = async e => {
             true
 
         );
+
+    } finally {
+
+        savingProduct = false;
+
+        controls.forEach(
+
+            (c, i) => c.disabled = oldDisabled[i]
+
+        );
+
+        btn.textContent = oldText;
 
     }
 
@@ -2826,11 +3543,13 @@ async function init() {
         $('loginPanel').append(b);
 
         $('loginPanel').querySelector('h3').textContent =
+
             'Demo staff preview';
 
     } else {
 
         $('modeNotice').textContent =
+
             'Online quotation requests';
 
         try {
@@ -2842,6 +3561,7 @@ async function init() {
             products = [];
 
             $('modeNotice').textContent =
+
                 'Catalog unavailable. Please contact ADS Empire.';
 
         }
@@ -2859,5 +3579,4 @@ init();
 </script>
 
 </body>
-
 </html>
