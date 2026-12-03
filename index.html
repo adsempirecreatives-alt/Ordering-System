@@ -11,7 +11,7 @@
 /* ==================================================
    ADS EMPIRE CORPORATION
    CORPORATE GIVEAWAYS ORDERING SYSTEM
-   VERSION 1.3 — ORDER MANAGEMENT ENHANCEMENT
+   VERSION 1.4 — FACEBOOK MESSENGER INTEGRATION
    ================================================== */
 
 :root {
@@ -22,6 +22,7 @@
     --cyan: #159dc7;
     --pink: #ed0875;
     --green: #25845b;
+    --facebook: #0866ff;
     --bg: #f5f6f8;
     --radius: 14px;
     --shadow: 0 4px 18px #10111408;
@@ -98,7 +99,7 @@ a {
 }
 
 /* ==================================================
-   HEADER AND LOGO
+   HEADER AND COMPANY LOGO
    ================================================== */
 
 header {
@@ -469,6 +470,68 @@ dialog::backdrop {
 }
 
 /* ==================================================
+   CONTACT SECTION
+   ================================================== */
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .2s, transform .2s;
+}
+
+.contact-button:hover {
+    transform: translateY(-2px);
+}
+
+.contact-button svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.facebook-link {
+    background: var(--facebook);
+    color: white;
+}
+
+.facebook-link:hover {
+    background: #0757d9;
+}
+
+.messenger-contact {
+    background: white;
+    color: var(--facebook);
+    border: 1px solid var(--facebook);
+}
+
+.messenger-contact:hover {
+    background: #edf4ff;
+}
+
+.contact-email {
+    overflow-wrap: anywhere;
+}
+
+#contact details {
+    margin-top: 22px;
+}
+
+/* ==================================================
    FOOTER
    ================================================== */
 
@@ -481,6 +544,111 @@ footer {
 
 footer strong {
     color: white;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 9px 14px;
+}
+
+.footer-socials a:hover {
+    background: #ffffff25;
+}
+
+.footer-socials svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ==================================================
+   V1.4 — FLOATING FACEBOOK MESSENGER BUTTON
+   ================================================== */
+
+.messenger-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform .2s ease;
+}
+
+.messenger-float:hover {
+    transform: translateY(-4px);
+}
+
+.messenger-label {
+    position: relative;
+    background: #ffffff;
+    padding: 11px 16px;
+    border: 1px solid #e1e3e7;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000015;
+    color: #101114;
+}
+
+.messenger-label strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.messenger-label span {
+    display: block;
+    font-size: 12px;
+    color: #646771;
+}
+
+.messenger-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--facebook);
+    box-shadow: 0 5px 20px #0866ff40;
+    flex-shrink: 0;
+    transition: background .2s;
+}
+
+.messenger-float:hover .messenger-icon {
+    background: #0757d9;
+}
+
+.messenger-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+/* Hide Messenger when staff dashboard is displayed. */
+
+#store[hidden] ~ .messenger-float {
+    display: none !important;
+}
+
+#store[hidden] ~ footer .footer-socials {
+    display: none !important;
 }
 
 /* ==================================================
@@ -695,7 +863,7 @@ tbody tr:hover {
 }
 
 /* ==================================================
-   V1.3 — ORDER SEARCH AND FILTERS
+   ORDER SEARCH AND FILTERS
    ================================================== */
 
 .order-toolbar {
@@ -1008,7 +1176,7 @@ tbody tr:hover {
 }
 
 /* ==================================================
-   RESPONSIVE DESIGN
+   TABLET RESPONSIVE DESIGN
    ================================================== */
 
 @media (max-width: 1000px) {
@@ -1032,6 +1200,10 @@ tbody tr:hover {
     }
 
 }
+
+/* ==================================================
+   MOBILE RESPONSIVE DESIGN
+   ================================================== */
 
 @media (max-width: 650px) {
 
@@ -1125,6 +1297,42 @@ tbody tr:hover {
         padding: 10px 12px;
     }
 
+    .messenger-float {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .messenger-label {
+        display: none;
+    }
+
+    .messenger-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .messenger-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .contact-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .contact-button {
+        width: 100%;
+    }
+
+    #contact {
+        padding-bottom: 70px;
+    }
+
+    footer {
+        padding-bottom: 90px;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1189,6 +1397,8 @@ tbody tr:hover {
      ================================================== -->
 
 <main id="store">
+
+    <!-- HERO SECTION -->
 
     <section class="hero" id="home">
 
@@ -1472,20 +1682,95 @@ tbody tr:hover {
 
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- ==================================================
+         CONTACT SECTION — FACEBOOK AND MESSENGER
+         ================================================== -->
 
     <section class="container" id="contact">
+
+        <span class="tag">Get in touch</span>
 
         <h2>Contact ADS Empire</h2>
 
         <p>
             For corporate giveaways, customized promotional
             products and bulk orders, send us your requirements.
+            Our team is ready to assist you.
         </p>
 
-        <a href="mailto:adsempirecorp.ph@gmail.com">
+        <a
+            class="contact-email"
+            href="mailto:adsempirecorp.ph@gmail.com"
+        >
             adsempirecorp.ph@gmail.com
         </a>
+
+        <div class="contact-actions">
+
+            <!-- FACEBOOK PAGE BUTTON -->
+
+            <a
+                class="contact-button facebook-link"
+                href="https://www.facebook.com/104503404815770"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        fill="currentColor"
+                        d="M14 21v-8h3l.5-3H14V8.2c0-.9.3-1.5 1.6-1.5H18V4a20 20 0 0 0-2.6-.2C12.8 3.8 11 5.4 11 8.4V10H8v3h3v8z"
+                    />
+
+                </svg>
+
+                Visit our Facebook Page
+
+            </a>
+
+            <!-- MESSENGER CONTACT BUTTON -->
+
+            <a
+                class="contact-button messenger-contact"
+                href="https://m.me/104503404815770"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <svg
+                    viewBox="0 0 36 36"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        fill="currentColor"
+                        d="M18 3C9.2 3 3 9.1 3 17.2c0 4.2 1.8 7.8 4.8 10.4v5.2l4.8-2.7c1.7.5 3.5.8 5.4.8 8.8 0 15-6.1 15-13.7S26.8 3 18 3Z"
+                    />
+
+                    <path
+                        fill="#ffffff"
+                        d="m8 21 8-8 5 4 7-4-8 9-5-4Z"
+                    />
+
+                </svg>
+
+                Chat with us on Messenger
+
+            </a>
+
+        </div>
+
+        <p class="muted">
+            For product inquiries, customization requests,
+            bulk orders and quotation follow-ups,
+            you may also message our official Facebook Page.
+        </p>
 
         <details>
 
@@ -1501,6 +1786,12 @@ tbody tr:hover {
 
                 This draft notice must be reviewed and finalized
                 before public launch.
+            </p>
+
+            <p>
+                Facebook and Messenger links open external
+                Meta services and are subject to Meta's
+                applicable privacy policies.
             </p>
 
         </details>
@@ -1520,7 +1811,7 @@ tbody tr:hover {
         <div>
 
             <span class="dashboard-version">
-                ORDERING SYSTEM V1.3
+                ORDERING SYSTEM V1.4
             </span>
 
             <h2>Staff dashboard</h2>
@@ -1630,7 +1921,7 @@ tbody tr:hover {
         </div>
 
         <!-- ==================================================
-             V1.3 — ORDER MANAGEMENT
+             ORDER MANAGEMENT
              ================================================== -->
 
         <div class="panel" id="requestsTab">
@@ -1978,7 +2269,9 @@ tbody tr:hover {
 
 </section>
 
-<!-- WEBSITE FOOTER -->
+<!-- ==================================================
+     WEBSITE FOOTER
+     ================================================== -->
 
 <footer>
 
@@ -1988,6 +2281,68 @@ tbody tr:hover {
         Signage Fabrication · Offset Printing ·
         Corporate Giveaways · Out of Home Advertising
     </p>
+
+    <div class="footer-socials">
+
+        <a
+            href="https://www.facebook.com/104503404815770"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit ADS Empire Facebook Page"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+            >
+
+                <path
+                    fill="currentColor"
+                    d="M14 21v-8h3l.5-3H14V8.2c0-.9.3-1.5 1.6-1.5H18V4a20 20 0 0 0-2.6-.2C12.8 3.8 11 5.4 11 8.4V10H8v3h3v8z"
+                />
+
+            </svg>
+
+            Facebook
+
+        </a>
+
+        <a
+            href="https://m.me/104503404815770"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with ADS Empire on Messenger"
+        >
+
+            <svg
+                viewBox="0 0 36 36"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+            >
+
+                <path
+                    fill="currentColor"
+                    d="M18 3C9.2 3 3 9.1 3 17.2c0 4.2 1.8 7.8 4.8 10.4v5.2l4.8-2.7c1.7.5 3.5.8 5.4.8 8.8 0 15-6.1 15-13.7S26.8 3 18 3Z"
+                />
+
+                <path
+                    fill="#101114"
+                    d="m8 21 8-8 5 4 7-4-8 9-5-4Z"
+                />
+
+            </svg>
+
+            Messenger
+
+        </a>
+
+    </div>
+
+    <small>
+        &copy; <span id="copyrightYear">2026</span>
+        ADS Empire Corporation. All rights reserved.
+    </small>
 
 </footer>
 
@@ -2084,13 +2439,70 @@ tbody tr:hover {
 </dialog>
 
 <!-- ==================================================
+     V1.4 — FLOATING MESSENGER BUTTON
+     ================================================== -->
+
+<a
+    class="messenger-float"
+    id="messengerFloat"
+    href="https://m.me/104503404815770"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with ADS Empire on Messenger"
+    title="Chat with ADS Empire"
+>
+
+    <div class="messenger-label">
+
+        <strong>Need assistance?</strong>
+
+        <span>Chat with us on Messenger</span>
+
+    </div>
+
+    <div class="messenger-icon">
+
+        <svg
+            viewBox="0 0 36 36"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+        >
+
+            <path
+                fill="#ffffff"
+                d="M18 3C9.2 3 3 9.1 3 17.2c0 4.2 1.8 7.8 4.8 10.4v5.2l4.8-2.7c1.7.5 3.5.8 5.4.8 8.8 0 15-6.1 15-13.7S26.8 3 18 3Z"
+            />
+
+            <path
+                fill="#0866ff"
+                d="m8 21 8-8 5 4 7-4-8 9-5-4Z"
+            />
+
+        </svg>
+
+    </div>
+
+</a>
+
+<!-- ==================================================
      APPLICATION JAVASCRIPT
 
-     VERSION 1.3
+     VERSION 1.4 — MESSENGER INTEGRATION
 
      Existing ordering.js backend retained.
+     Existing Supabase database retained.
      No email notification integration.
-     No new SQL migration required.
+     No additional Meta API token required.
+     No webhook required.
+
+     Messenger opens an external conversation.
+     Facebook Page ID: 104503404815770
+
+     IMPORTANT:
+     Verify that the Facebook Page ID above points
+     to the official ADS Empire Facebook Page.
+     Live Messenger link and deployment testing
+     have not been performed.
 
      Search, filtering and CSV export operate on
      order records returned by the existing API.
@@ -2098,16 +2510,14 @@ tbody tr:hover {
      Date filtering uses order creation dates
      in Philippine time (Asia/Manila).
 
-     CSV exports contain customer contact details.
-     Staff must handle exported records securely.
-
-     Live deployment testing is still required.
-     The existing API may impose a record limit;
-     filters and exports do not retrieve additional
-     pages beyond the returned records.
+     CSV exports contain customer contact details
+     and must be handled securely.
 
      Product images removed or replaced in the form
      are not automatically deleted from Storage.
+
+     Final security testing and privacy notice
+     review are required before public launch.
      ================================================== -->
 
 <script>
@@ -2867,6 +3277,8 @@ $('requestForm').onsubmit = async e => {
 
     const btn = form.querySelector('button[type="submit"]');
 
+    if (btn.disabled) return;
+
     btn.disabled = true;
 
     const oldText = btn.textContent;
@@ -2918,6 +3330,32 @@ $('requestForm').onsubmit = async e => {
                 Our team will contact you regarding your quotation.
 
             </p>
+
+            <p class="muted">
+
+                Need immediate assistance?
+
+                You may also contact us on Messenger
+
+                and provide your reference number.
+
+            </p>
+
+            <a
+
+                class="contact-button facebook-link"
+
+                href="https://m.me/104503404815770"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+
+            >
+
+                Chat with ADS Empire
+
+            </a>
 
         `;
 
@@ -3149,7 +3587,7 @@ function handleSessionError(err) {
 
             if (!staff) {
 
-                products = data;
+                products = Array.isArray(data) ? data : [];
 
                 categories();
 
@@ -3174,6 +3612,8 @@ $('loginForm').onsubmit = async e => {
     const form = e.target;
 
     const btn = form.querySelector('button');
+
+    if (btn.disabled) return;
 
     btn.disabled = true;
 
@@ -3285,15 +3725,25 @@ $('logout').onclick = async () => {
 
         try {
 
-            products = await api('products');
+            const data = await api('products');
 
-            categories();
+            if (!staff) {
+
+                products = Array.isArray(data) ? data : [];
+
+                categories();
+
+            }
 
         } catch {
 
-            products = [];
+            if (!staff) {
 
-            categories();
+                products = [];
+
+                categories();
+
+            }
 
         }
 
@@ -3390,7 +3840,7 @@ function renderStats() {
 }
 
 /* ==================================================
-   V1.3 — ORDER SEARCH AND FILTERS
+   ORDER SEARCH AND FILTERS
    ================================================== */
 
 function populateStatusFilter() {
@@ -4058,7 +4508,7 @@ function clearOrderFilters() {
 $('clearOrderFilters').onclick = clearOrderFilters;
 
 /* ==================================================
-   V1.3 — CSV EXPORT
+   CSV EXPORT
    ================================================== */
 
 function csvCell(value) {
@@ -5411,6 +5861,22 @@ $('productForm').onsubmit = async e => {
    ================================================== */
 
 async function init() {
+
+    $('copyrightYear').textContent =
+
+        new Intl.DateTimeFormat(
+
+            'en-PH',
+
+            {
+
+                timeZone: TIMEZONE,
+
+                year: 'numeric'
+
+            }
+
+        ).format(new Date());
 
     populateStatusFilter();
 
