@@ -8,11 +8,11 @@
 
 <style>
 
-/* ==========================================
+/* ==================================================
    ADS EMPIRE CORPORATION
    CORPORATE GIVEAWAYS ORDERING SYSTEM
-   PRODUCT IMAGE UPLOAD UPGRADE
-   ========================================== */
+   VERSION 1.3 — ORDER MANAGEMENT ENHANCEMENT
+   ================================================== */
 
 :root {
     --ink: #101114;
@@ -21,6 +21,7 @@
     --yellow: #f4e600;
     --cyan: #159dc7;
     --pink: #ed0875;
+    --green: #25845b;
     --bg: #f5f6f8;
     --radius: 14px;
     --shadow: 0 4px 18px #10111408;
@@ -96,7 +97,9 @@ a {
     color: inherit;
 }
 
-/* HEADER AND COMPANY LOGO */
+/* ==================================================
+   HEADER AND LOGO
+   ================================================== */
 
 header {
     background: white;
@@ -140,7 +143,9 @@ header {
     color: #087da1;
 }
 
-/* HERO SECTION */
+/* ==================================================
+   HERO SECTION
+   ================================================== */
 
 .hero {
     background: #101114;
@@ -207,6 +212,14 @@ h3 {
     font-size: 18px;
 }
 
+.hero-button {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
 .container {
     max-width: 1280px;
     margin: auto;
@@ -222,7 +235,9 @@ section,
     color: var(--muted);
 }
 
-/* SEARCH AND FORM FIELDS */
+/* ==================================================
+   SEARCH AND FORM FIELDS
+   ================================================== */
 
 .toolbar {
     display: flex;
@@ -273,7 +288,9 @@ label textarea {
     margin-top: 5px;
 }
 
-/* PRODUCT CATALOG */
+/* ==================================================
+   PRODUCT CATALOG
+   ================================================== */
 
 .grid {
     display: grid;
@@ -355,7 +372,9 @@ label textarea {
     flex: 0 0 auto;
 }
 
-/* ORDERING STEPS */
+/* ==================================================
+   ORDERING STEPS
+   ================================================== */
 
 .steps {
     display: grid;
@@ -398,7 +417,9 @@ label textarea {
     margin-top: 16px;
 }
 
-/* QUOTE CART */
+/* ==================================================
+   QUOTE CART
+   ================================================== */
 
 .cartline {
     padding: 15px 0;
@@ -429,7 +450,9 @@ label textarea {
     display: none !important;
 }
 
-/* PRODUCT CUSTOMIZATION DIALOG */
+/* ==================================================
+   PRODUCT CUSTOMIZATION DIALOG
+   ================================================== */
 
 dialog {
     border: 0;
@@ -445,7 +468,9 @@ dialog::backdrop {
     background: #0008;
 }
 
-/* FOOTER */
+/* ==================================================
+   FOOTER
+   ================================================== */
 
 footer {
     background: #101114;
@@ -458,7 +483,33 @@ footer strong {
     color: white;
 }
 
-/* STAFF DASHBOARD TABLE */
+/* ==================================================
+   STAFF DASHBOARD
+   ================================================== */
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.dashboard-version {
+    display: inline-block;
+    background: #e9edf2;
+    color: #555c68;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+#loginPanel {
+    max-width: 520px;
+    margin: 24px auto;
+}
 
 .tablewrap {
     overflow: auto;
@@ -483,22 +534,31 @@ th {
 th {
     background: #f0f2f5;
     font-size: 13px;
+    white-space: nowrap;
 }
 
 tbody tr:hover {
     background: #fafbfc;
 }
 
+#orders table {
+    min-width: 850px;
+}
+
 #orders td:first-child {
-    width: 34%;
+    width: 30%;
 }
 
 #orders td:nth-child(2) {
-    width: 42%;
+    width: 16%;
+}
+
+#orders td:nth-child(3) {
+    width: 34%;
 }
 
 #orders td:last-child {
-    width: 24%;
+    width: 20%;
 }
 
 #orders select {
@@ -506,7 +566,63 @@ tbody tr:hover {
     font-size: 13px;
 }
 
-/* DASHBOARD STATISTICS */
+.order-reference {
+    font-size: 13px;
+    font-weight: 800;
+    color: #087da1;
+    overflow-wrap: anywhere;
+}
+
+.order-company {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.order-contact {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.order-date {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.order-item {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.order-item:last-child {
+    border-bottom: 0;
+}
+
+.order-item-name {
+    font-weight: 700;
+}
+
+.order-detail {
+    font-size: 13px;
+    color: #555c68;
+    white-space: pre-wrap;
+}
+
+.order-meta {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.order-notes {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: pre-wrap;
+}
+
+/* ==================================================
+   DASHBOARD STATISTICS
+   ================================================== */
 
 .stats {
     display: grid;
@@ -535,7 +651,7 @@ tbody tr:hover {
 }
 
 .stat:nth-child(4) {
-    border-top-color: #25845b;
+    border-top-color: var(--green);
 }
 
 .stat b {
@@ -555,6 +671,15 @@ tbody tr:hover {
 
 .adminnav button {
     min-height: 44px;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.adminnav button.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
 }
 
 .check {
@@ -569,7 +694,172 @@ tbody tr:hover {
     margin: 5px 0 0;
 }
 
-/* CUSTOMER ARTWORK */
+/* ==================================================
+   V1.3 — ORDER SEARCH AND FILTERS
+   ================================================== */
+
+.order-toolbar {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f7f8fa;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.filter-grid label {
+    margin-bottom: 0;
+    font-size: 12px;
+    color: #555c68;
+    font-weight: 700;
+}
+
+.filter-grid input,
+.filter-grid select {
+    font-size: 13px;
+    min-height: 44px;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.filter-actions button {
+    font-size: 13px;
+    min-height: 42px;
+    padding: 10px 15px;
+}
+
+.filter-actions .export-button {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.date-presets {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.date-presets button {
+    background: white;
+    color: #555c68;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.date-presets button.active {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+}
+
+.order-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 10px;
+    font-size: 13px;
+}
+
+.order-count {
+    font-weight: 700;
+}
+
+.last-updated {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filter-error {
+    color: #b51d36;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+.empty-state strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+/* ==================================================
+   ORDER STATUS COLORS
+   ================================================== */
+
+.status-select {
+    font-weight: 700;
+}
+
+.status-select[data-current="Request Received"] {
+    background: #eef6ff;
+    color: #185b99;
+    border-color: #b8d6ef;
+}
+
+.status-select[data-current="For Quotation"],
+.status-select[data-current="Quotation Sent"] {
+    background: #fff7db;
+    color: #8a6200;
+    border-color: #e9d69c;
+}
+
+.status-select[data-current="Order Confirmed"] {
+    background: #e9f8f6;
+    color: #16796a;
+    border-color: #b1e0d9;
+}
+
+.status-select[data-current="For Production"] {
+    background: #f5eeff;
+    color: #7041ab;
+    border-color: #d7c4ee;
+}
+
+.status-select[data-current="Ready for Pickup / Delivery"] {
+    background: #edf7ff;
+    color: #17688c;
+    border-color: #bfdfef;
+}
+
+.status-select[data-current="Completed"] {
+    background: #e7f8ec;
+    color: #217747;
+    border-color: #b5dfc2;
+}
+
+.status-select[data-current="Cancelled"] {
+    background: #fff0f1;
+    color: #a52c43;
+    border-color: #ebbdc5;
+}
+
+/* ==================================================
+   CUSTOMER ARTWORK
+   ================================================== */
 
 .artwork-box {
     margin-top: 12px;
@@ -627,9 +917,9 @@ tbody tr:hover {
     background: #d8cc00;
 }
 
-/* ==========================================
+/* ==================================================
    PRODUCT IMAGE UPLOAD
-   ========================================== */
+   ================================================== */
 
 .image-upload {
     margin: 4px 0 18px;
@@ -717,7 +1007,18 @@ tbody tr:hover {
     gap: 10px;
 }
 
-/* TABLET RESPONSIVE DESIGN */
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    .filter-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
 
 @media (max-width: 900px) {
 
@@ -731,8 +1032,6 @@ tbody tr:hover {
     }
 
 }
-
-/* MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 650px) {
 
@@ -804,6 +1103,28 @@ tbody tr:hover {
         flex-direction: column;
     }
 
+    .order-toolbar {
+        padding: 12px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions button {
+        flex: 1 1 auto;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 25px;
+    }
+
+    .adminnav button {
+        flex: 1 1 auto;
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -823,7 +1144,9 @@ tbody tr:hover {
 
 <body>
 
-<!-- WEBSITE HEADER -->
+<!-- ==================================================
+     WEBSITE HEADER
+     ================================================== -->
 
 <header>
 
@@ -861,7 +1184,9 @@ tbody tr:hover {
 
 <div id="modeNotice" class="notice" role="status"></div>
 
-<!-- CUSTOMER WEBSITE -->
+<!-- ==================================================
+     CUSTOMER WEBSITE
+     ================================================== -->
 
 <main id="store">
 
@@ -881,12 +1206,11 @@ tbody tr:hover {
                 and request a personalized quotation.
             </p>
 
-            <a href="#products">
-
-                <button class="primary">
-                    Browse Products →
-                </button>
-
+            <a
+                href="#products"
+                class="hero-button primary"
+            >
+                Browse Products →
             </a>
 
         </div>
@@ -1139,6 +1463,13 @@ tbody tr:hover {
 
         </div>
 
+        <div
+            id="submissionResult"
+            class="panel success"
+            role="status"
+            hidden
+        ></div>
+
     </section>
 
     <!-- CONTACT SECTION -->
@@ -1178,15 +1509,23 @@ tbody tr:hover {
 
 </main>
 
-<!-- ==========================================
+<!-- ==================================================
      STAFF DASHBOARD
-     ========================================== -->
+     ================================================== -->
 
 <section class="container" id="admin" hidden>
 
-    <div class="row">
+    <div class="dashboard-heading">
 
-        <h2>Staff dashboard</h2>
+        <div>
+
+            <span class="dashboard-version">
+                ORDERING SYSTEM V1.3
+            </span>
+
+            <h2>Staff dashboard</h2>
+
+        </div>
 
         <button id="backStore" class="outline">
             Back to website
@@ -1200,6 +1539,10 @@ tbody tr:hover {
 
         <h3>Staff sign in</h3>
 
+        <p class="muted">
+            Sign in using your authorized staff account.
+        </p>
+
         <form id="loginForm">
 
             <label>
@@ -1209,6 +1552,7 @@ tbody tr:hover {
                 <input
                     name="email"
                     type="email"
+                    autocomplete="username"
                     required
                 >
 
@@ -1221,12 +1565,13 @@ tbody tr:hover {
                 <input
                     name="password"
                     type="password"
+                    autocomplete="current-password"
                     required
                 >
 
             </label>
 
-            <button>Sign in</button>
+            <button type="submit">Sign in</button>
 
         </form>
 
@@ -1252,35 +1597,196 @@ tbody tr:hover {
 
         </div>
 
+        <!-- DASHBOARD STATISTICS -->
+
         <div class="stats" id="stats"></div>
+
+        <!-- ADMIN NAVIGATION -->
 
         <div class="adminnav">
 
-            <button data-tab="requests">
+            <button
+                data-tab="requests"
+                class="active"
+                aria-pressed="true"
+            >
                 Order requests
             </button>
 
-            <button data-tab="manage">
+            <button
+                data-tab="manage"
+                aria-pressed="false"
+            >
                 Products
             </button>
 
-            <button data-tab="customers">
+            <button
+                data-tab="customers"
+                aria-pressed="false"
+            >
                 Customers
             </button>
 
         </div>
 
-        <!-- ORDER REQUESTS -->
+        <!-- ==================================================
+             V1.3 — ORDER MANAGEMENT
+             ================================================== -->
 
         <div class="panel" id="requestsTab">
 
             <h3>Order requests</h3>
 
+            <p class="muted">
+                Search, filter and manage customer quotation requests.
+            </p>
+
+            <div class="order-toolbar">
+
+                <div class="filter-grid">
+
+                    <label>
+
+                        Search orders
+
+                        <input
+                            id="orderSearch"
+                            type="search"
+                            placeholder="Customer, company, product or reference"
+                        >
+
+                    </label>
+
+                    <label>
+
+                        Order status
+
+                        <select id="orderStatusFilter">
+
+                            <option value="">
+                                All statuses
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Date from
+
+                        <input
+                            id="orderDateFrom"
+                            type="date"
+                        >
+
+                    </label>
+
+                    <label>
+
+                        Date to
+
+                        <input
+                            id="orderDateTo"
+                            type="date"
+                        >
+
+                    </label>
+
+                </div>
+
+                <div class="date-presets">
+
+                    <button
+                        type="button"
+                        data-period="all"
+                        class="active"
+                    >
+                        All time
+                    </button>
+
+                    <button
+                        type="button"
+                        data-period="today"
+                    >
+                        Today
+                    </button>
+
+                    <button
+                        type="button"
+                        data-period="week"
+                    >
+                        This week
+                    </button>
+
+                    <button
+                        type="button"
+                        data-period="month"
+                    >
+                        This month
+                    </button>
+
+                </div>
+
+                <div class="filter-actions">
+
+                    <button
+                        type="button"
+                        id="refreshOrders"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                    <button
+                        type="button"
+                        id="exportOrders"
+                        class="export-button"
+                    >
+                        ↓ Export CSV
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearOrderFilters"
+                        class="outline"
+                    >
+                        Clear filters
+                    </button>
+
+                </div>
+
+                <p
+                    id="filterError"
+                    class="filter-error"
+                    role="status"
+                ></p>
+
+            </div>
+
+            <div class="order-summary">
+
+                <span
+                    id="orderCount"
+                    class="order-count"
+                    aria-live="polite"
+                >
+                    Showing 0 of 0 orders
+                </span>
+
+                <span
+                    id="lastUpdated"
+                    class="last-updated"
+                ></span>
+
+            </div>
+
             <div id="orders" class="tablewrap"></div>
 
         </div>
 
-        <!-- PRODUCT MANAGEMENT -->
+        <!-- ==================================================
+             PRODUCT MANAGEMENT
+             ================================================== -->
 
         <div class="panel" id="manageTab" hidden>
 
@@ -1347,7 +1853,7 @@ tbody tr:hover {
 
                 </label>
 
-                <!-- PRODUCT IMAGE UPLOAD -->
+                <!-- PRODUCT IMAGE UPLOADER -->
 
                 <div class="image-upload">
 
@@ -1401,9 +1907,7 @@ tbody tr:hover {
                             id="removeImage"
                             class="outline"
                         >
-
                             Remove image
-
                         </button>
 
                     </div>
@@ -1439,9 +1943,7 @@ tbody tr:hover {
                         id="resetProduct"
                         class="outline"
                     >
-
                         Clear
-
                     </button>
 
                 </div>
@@ -1457,6 +1959,10 @@ tbody tr:hover {
         <div class="panel" id="customersTab" hidden>
 
             <h3>Customer records</h3>
+
+            <p class="muted">
+                Customer information from submitted quotation requests.
+            </p>
 
             <div id="customers" class="tablewrap"></div>
 
@@ -1485,7 +1991,9 @@ tbody tr:hover {
 
 </footer>
 
-<!-- PRODUCT CUSTOMIZATION DIALOG -->
+<!-- ==================================================
+     PRODUCT CUSTOMIZATION DIALOG
+     ================================================== -->
 
 <dialog id="productDialog">
 
@@ -1498,9 +2006,7 @@ tbody tr:hover {
             id="closeDialog"
             aria-label="Close"
         >
-
             ×
-
         </button>
 
     </div>
@@ -1577,29 +2083,44 @@ tbody tr:hover {
 
 </dialog>
 
-<!-- ==========================================
+<!-- ==================================================
      APPLICATION JAVASCRIPT
 
-     Requires the matching upgraded
-     api/ordering.js backend.
+     VERSION 1.3
 
-     No additional database migration required.
-     Live upload and authorization testing
-     must be completed before public launch.
+     Existing ordering.js backend retained.
+     No email notification integration.
+     No new SQL migration required.
 
-     Removed/replaced product images remain
-     in Supabase Storage.
-     ========================================== -->
+     Search, filtering and CSV export operate on
+     order records returned by the existing API.
+
+     Date filtering uses order creation dates
+     in Philippine time (Asia/Manila).
+
+     CSV exports contain customer contact details.
+     Staff must handle exported records securely.
+
+     Live deployment testing is still required.
+     The existing API may impose a record limit;
+     filters and exports do not retrieve additional
+     pages beyond the returned records.
+
+     Product images removed or replaced in the form
+     are not automatically deleted from Storage.
+     ================================================== -->
 
 <script>
 
 'use strict';
 
-/* SYSTEM CONFIGURATION */
-
-const DEMO = false;
+/* ==================================================
+   SYSTEM CONFIGURATION
+   ================================================== */
 
 const API = '/api/ordering';
+
+const TIMEZONE = 'Asia/Manila';
 
 const statuses = [
 
@@ -1621,46 +2142,11 @@ const statuses = [
 
 ];
 
-const sample = [
-
-    ['Tumblers', 'Drinkware', 50],
-
-    ['Ceramic Mugs', 'Drinkware', 50],
-
-    ['Canvas Tote Bags', 'Bags', 100],
-
-    ['Corporate Polo Shirts', 'Apparel', 50],
-
-    ['Executive Notebooks', 'Office Supplies', 50],
-
-    ['Customized Pens', 'Office Supplies', 100],
-
-    ['Foldable Umbrellas', 'Accessories', 50],
-
-    ['Executive Gift Sets', 'Gift Sets', 30]
-
-];
-
-let products = sample.map((p, i) => ({
-
-    id: 'demo-' + i,
-
-    name: p[0],
-
-    category: p[1],
-
-    moq: p[2],
-
-    description:
-        'Customized branding available. Request a quotation for final specifications.',
-
-    image_url: '',
-
-    active: true
-
-}));
+let products = [];
 
 let requests = [];
+
+let filteredRequests = [];
 
 let cart = [];
 
@@ -1668,7 +2154,23 @@ let selected = null;
 
 let staff = false;
 
-/* HELPER FUNCTIONS */
+let staffGeneration = 0;
+
+let loadingAdmin = false;
+
+let savingProduct = false;
+
+let updatingStatus = false;
+
+let pendingImage = null;
+
+let previewObjectURL = null;
+
+let lastRefresh = null;
+
+/* ==================================================
+   HELPER FUNCTIONS
+   ================================================== */
 
 const $ = id => document.getElementById(id);
 
@@ -1721,7 +2223,131 @@ function message(id, text, error = false) {
 
 }
 
-/* BACKEND API CONNECTION */
+/* ==================================================
+   DATE AND TIME FUNCTIONS
+   ================================================== */
+
+function dateKey(value) {
+
+    if (!value) return '';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return '';
+
+    const parts = new Intl.DateTimeFormat(
+
+        'en-CA',
+
+        {
+
+            timeZone: TIMEZONE,
+
+            year: 'numeric',
+
+            month: '2-digit',
+
+            day: '2-digit'
+
+        }
+
+    ).formatToParts(date);
+
+    const get = type =>
+
+        parts.find(p => p.type === type)?.value || '';
+
+    return `${get('year')}-${get('month')}-${get('day')}`;
+
+}
+
+function formatDate(value) {
+
+    if (!value) return 'Not specified';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+
+        return 'Not specified';
+
+    }
+
+    return new Intl.DateTimeFormat(
+
+        'en-PH',
+
+        {
+
+            timeZone: TIMEZONE,
+
+            year: 'numeric',
+
+            month: 'short',
+
+            day: 'numeric'
+
+        }
+
+    ).format(date);
+
+}
+
+function formatDateTime(value) {
+
+    if (!value) return 'Not available';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+
+        return 'Not available';
+
+    }
+
+    return new Intl.DateTimeFormat(
+
+        'en-PH',
+
+        {
+
+            timeZone: TIMEZONE,
+
+            year: 'numeric',
+
+            month: 'short',
+
+            day: 'numeric',
+
+            hour: 'numeric',
+
+            minute: '2-digit',
+
+            hour12: true
+
+        }
+
+    ).format(date);
+
+}
+
+function offsetDateKey(key, days) {
+
+    const date = new Date(key + 'T00:00:00Z');
+
+    date.setUTCDate(
+
+        date.getUTCDate() + days
+
+    );
+
+    return date.toISOString().slice(0, 10);
+
+}
+
+/* ==================================================
+   BACKEND API CONNECTION
+   ================================================== */
 
 async function api(action, body) {
 
@@ -1732,9 +2358,12 @@ async function api(action, body) {
         {
 
             method:
+
                 body === undefined ? 'GET' : 'POST',
 
             credentials: 'same-origin',
+
+            cache: 'no-store',
 
             ...(
 
@@ -1764,15 +2393,41 @@ async function api(action, body) {
 
     );
 
-    const data = await r.json();
+    let data;
+
+    try {
+
+        data = await r.json();
+
+    } catch {
+
+        throw Object.assign(
+
+            new Error(
+
+                'Unexpected server response (' + r.status + ').'
+
+            ),
+
+            { status: r.status }
+
+        );
+
+    }
 
     if (!r.ok) {
 
-        throw Error(
+        throw Object.assign(
 
-            data.error ||
+            new Error(
 
-            ('Request failed (' + r.status + ').')
+                data.error ||
+
+                ('Request failed (' + r.status + ').')
+
+            ),
+
+            { status: r.status }
 
         );
 
@@ -1782,47 +2437,55 @@ async function api(action, body) {
 
 }
 
-/* PRODUCT CATEGORIES */
+/* ==================================================
+   PRODUCT CATEGORIES
+   ================================================== */
 
 function categories() {
 
     const old = $('category').value;
 
+    const list = [
+
+        ...new Set(
+
+            products
+
+                .filter(p => p.active)
+
+                .map(p => p.category)
+
+                .filter(Boolean)
+
+        )
+
+    ].sort();
+
     $('category').innerHTML =
 
         '<option value="">All categories</option>' +
 
-        [
+        list.map(c =>
 
-            ...new Set(
+            `<option value="${esc(c)}">${esc(c)}</option>`
 
-                products
+        ).join('');
 
-                    .filter(p => p.active)
+    $('category').value =
 
-                    .map(p => p.category)
-
-            )
-
-        ]
-
-        .sort()
-
-        .map(c => `<option>${esc(c)}</option>`)
-
-        .join('');
-
-    $('category').value = old;
+        list.includes(old) ? old : '';
 
     renderCatalog();
 
 }
 
-/* PRODUCT CATALOG */
+/* ==================================================
+   CUSTOMER PRODUCT CATALOG
+   ================================================== */
 
 function renderCatalog() {
 
-    const q = $('search').value.toLowerCase();
+    const q = $('search').value.toLowerCase().trim();
 
     const c = $('category').value;
 
@@ -1936,7 +2599,9 @@ function renderCatalog() {
 
 }
 
-/* QUOTE CART */
+/* ==================================================
+   QUOTE CART
+   ================================================== */
 
 function renderCart() {
 
@@ -2016,7 +2681,9 @@ function showCart() {
 
 }
 
-/* WEBSITE NAVIGATION */
+/* ==================================================
+   WEBSITE NAVIGATION
+   ================================================== */
 
 document
 
@@ -2044,7 +2711,9 @@ $('category').onchange = renderCatalog;
 
 $('cartButton').onclick = showCart;
 
-/* PRODUCT CUSTOMIZATION */
+/* ==================================================
+   PRODUCT CUSTOMIZATION
+   ================================================== */
 
 $('catalog').onclick = e => {
 
@@ -2112,13 +2781,17 @@ $('customForm').onsubmit = e => {
 
     });
 
+    $('submissionResult').hidden = true;
+
     $('productDialog').close();
 
     showCart();
 
 };
 
-/* REMOVE CART ITEM */
+/* ==================================================
+   REMOVE CART ITEM
+   ================================================== */
 
 $('cartItems').onclick = e => {
 
@@ -2140,7 +2813,9 @@ $('cartItems').onclick = e => {
 
 };
 
-/* SUBMIT CUSTOMER ORDER REQUEST */
+/* ==================================================
+   SUBMIT CUSTOMER ORDER REQUEST
+   ================================================== */
 
 $('requestForm').onsubmit = async e => {
 
@@ -2156,7 +2831,7 @@ $('requestForm').onsubmit = async e => {
 
     if (
 
-        file.size &&
+        file?.size &&
 
         (
 
@@ -2180,7 +2855,7 @@ $('requestForm').onsubmit = async e => {
 
             'requestStatus',
 
-            'Choose a PDF, PNG or JPEG under 3 MB.',
+            'Choose a PDF, PNG or JPEG up to 3 MB.',
 
             true
 
@@ -2190,63 +2865,27 @@ $('requestForm').onsubmit = async e => {
 
     }
 
-    const btn = form.querySelector('button');
+    const btn = form.querySelector('button[type="submit"]');
 
     btn.disabled = true;
 
+    const oldText = btn.textContent;
+
+    btn.textContent = 'Submitting request…';
+
     try {
 
-        let ref;
+        fd.set(
 
-        if (DEMO) {
+            'items',
 
-            ref =
+            JSON.stringify(cart)
 
-                'DEMO-' +
+        );
 
-                uid().slice(0, 8).toUpperCase();
+        const result = await api('submit', fd);
 
-            const d = Object.fromEntries(fd);
-
-            delete d.artwork;
-
-            requests.unshift({
-
-                ...d,
-
-                id: uid(),
-
-                reference: ref,
-
-                items: cart.map(x => ({
-
-                    ...x
-
-                })),
-
-                artwork_name: file.name || '',
-
-                status: statuses[0],
-
-                created_at: new Date().toISOString()
-
-            });
-
-        } else {
-
-            fd.set(
-
-                'items',
-
-                JSON.stringify(cart)
-
-            );
-
-            const result = await api('submit', fd);
-
-            ref = result.reference;
-
-        }
+        const reference = result.reference;
 
         cart = [];
 
@@ -2254,27 +2893,49 @@ $('requestForm').onsubmit = async e => {
 
         renderCart();
 
-        $('requestPanel').hidden = false;
+        $('requestStatus').textContent = '';
 
-        message(
+        $('submissionResult').innerHTML = `
 
-            'requestStatus',
+            <strong>
 
-            (
+                Your quotation request has been received.
 
-                DEMO
+            </strong>
 
-                ? 'Demo request recorded in this browser tab only: '
+            <p>
 
-                : 'Request received: '
+                Reference number:
 
-            )
+                <b>${esc(reference)}</b>
 
-            + ref
+            </p>
 
-        );
+            <p>
 
-        if (staff) renderAdmin();
+                Please keep your reference number.
+
+                Our team will contact you regarding your quotation.
+
+            </p>
+
+        `;
+
+        $('submissionResult').hidden = false;
+
+        $('submissionResult').scrollIntoView({
+
+            behavior: 'smooth',
+
+            block: 'center'
+
+        });
+
+        if (staff) {
+
+            renderAdmin();
+
+        }
 
     } catch (err) {
 
@@ -2292,11 +2953,57 @@ $('requestForm').onsubmit = async e => {
 
         btn.disabled = false;
 
+        btn.textContent = oldText;
+
     }
 
 };
 
-/* OPEN STAFF DASHBOARD */
+/* ==================================================
+   STAFF DASHBOARD NAVIGATION
+   ================================================== */
+
+function setAdminTab(tab) {
+
+    for (
+
+        const name of [
+
+            'requests',
+
+            'manage',
+
+            'customers'
+
+        ]
+
+    ) {
+
+        $(name + 'Tab').hidden = name !== tab;
+
+    }
+
+    document
+
+        .querySelectorAll('.adminnav [data-tab]')
+
+        .forEach(button => {
+
+            const active = button.dataset.tab === tab;
+
+            button.classList.toggle('active', active);
+
+            button.setAttribute(
+
+                'aria-pressed',
+
+                String(active)
+
+            );
+
+        });
+
+}
 
 function openAdmin() {
 
@@ -2308,9 +3015,17 @@ function openAdmin() {
 
     $('adminBody').hidden = !staff;
 
-    if (staff) renderAdmin();
+    if (staff) {
 
-    $('admin').scrollIntoView();
+        renderAdmin();
+
+    }
+
+    $('admin').scrollIntoView({
+
+        behavior: 'smooth'
+
+    });
 
 }
 
@@ -2328,31 +3043,143 @@ $('backStore').onclick = () => {
 
     $('store').hidden = false;
 
-    window.scrollTo(0, 0);
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: 'smooth'
+
+    });
 
 };
 
-/* STAFF AUTHENTICATION */
+document.querySelector('.adminnav').onclick = e => {
+
+    const b = e.target.closest('[data-tab]');
+
+    if (!b || !staff) return;
+
+    setAdminTab(b.dataset.tab);
+
+};
+
+/* ==================================================
+   CLEAR STAFF DATA
+   ================================================== */
+
+function clearStaffData() {
+
+    requests = [];
+
+    filteredRequests = [];
+
+    products = [];
+
+    lastRefresh = null;
+
+    $('orders').innerHTML = '';
+
+    $('customers').innerHTML = '';
+
+    $('manageList').innerHTML = '';
+
+    $('stats').innerHTML = '';
+
+    $('staffLabel').textContent = '';
+
+    $('adminStatus').textContent = '';
+
+    $('lastUpdated').textContent = '';
+
+    $('orderCount').textContent = 'Showing 0 of 0 orders';
+
+    $('exportOrders').disabled = true;
+
+    resetProductForm();
+
+    clearOrderFilters();
+
+    setAdminTab('requests');
+
+    categories();
+
+}
+
+/* ==================================================
+   SESSION EXPIRATION HANDLING
+   ================================================== */
+
+function handleSessionError(err) {
+
+    if (
+
+        err.status !== 401 &&
+
+        err.status !== 403
+
+    ) {
+
+        return false;
+
+    }
+
+    staff = false;
+
+    staffGeneration++;
+
+    clearStaffData();
+
+    $('adminBody').hidden = true;
+
+    $('loginPanel').hidden = false;
+
+    message(
+
+        'loginStatus',
+
+        'Your session may have expired. Please sign in again.',
+
+        true
+
+    );
+
+    api('products')
+
+        .then(data => {
+
+            if (!staff) {
+
+                products = data;
+
+                categories();
+
+            }
+
+        })
+
+        .catch(() => {});
+
+    return true;
+
+}
+
+/* ==================================================
+   STAFF AUTHENTICATION
+   ================================================== */
 
 $('loginForm').onsubmit = async e => {
 
     e.preventDefault();
 
-    if (DEMO) {
+    const form = e.target;
 
-        message(
+    const btn = form.querySelector('button');
 
-            'loginStatus',
+    btn.disabled = true;
 
-            'Demo only. Use the preview button instead.',
+    const oldText = btn.textContent;
 
-            true
-
-        );
-
-        return;
-
-    }
+    btn.textContent = 'Signing in…';
 
     try {
 
@@ -2362,15 +3189,21 @@ $('loginForm').onsubmit = async e => {
 
             Object.fromEntries(
 
-                new FormData(e.target)
+                new FormData(form)
 
             )
 
         );
 
+        staffGeneration++;
+
         staff = true;
 
-        e.target.reset();
+        form.reset();
+
+        $('loginStatus').textContent = '';
+
+        setAdminTab('requests');
 
         openAdmin();
 
@@ -2386,35 +3219,83 @@ $('loginForm').onsubmit = async e => {
 
         );
 
+    } finally {
+
+        btn.disabled = false;
+
+        btn.textContent = oldText;
+
     }
 
 };
 
-/* STAFF LOGOUT */
+/* ==================================================
+   STAFF LOGOUT
+   ================================================== */
 
 $('logout').onclick = async () => {
 
+    if (
+
+        savingProduct ||
+
+        updatingStatus
+
+    ) {
+
+        message(
+
+            'adminStatus',
+
+            'Please allow the current update to finish first.',
+
+            true
+
+        );
+
+        return;
+
+    }
+
+    const btn = $('logout');
+
+    btn.disabled = true;
+
     try {
 
-        if (!DEMO) {
-
-            await api('logout', {});
-
-        }
+        await api('logout', {});
 
         staff = false;
 
-        requests = [];
+        staffGeneration++;
 
-        products = await api('products');
+        clearStaffData();
 
-        categories();
+        $('loginPanel').hidden = false;
 
-        $('orders').innerHTML = '';
+        $('adminBody').hidden = true;
 
-        $('customers').innerHTML = '';
+        message(
 
-        openAdmin();
+            'loginStatus',
+
+            'You have been signed out.'
+
+        );
+
+        try {
+
+            products = await api('products');
+
+            categories();
+
+        } catch {
+
+            products = [];
+
+            categories();
+
+        }
 
     } catch (err) {
 
@@ -2428,299 +3309,1025 @@ $('logout').onclick = async () => {
 
         );
 
+    } finally {
+
+        btn.disabled = false;
+
     }
 
 };
 
-/* RENDER STAFF DASHBOARD */
+/* ==================================================
+   DASHBOARD STATISTICS
+   ================================================== */
 
-async function renderAdmin() {
+function renderStats() {
 
-    try {
+    $('stats').innerHTML = [
 
-        if (!DEMO) {
+        [
 
-            const data = await api('admin');
+            'Total requests',
 
-            requests = data.requests;
+            requests.length
 
-            products = data.products;
+        ],
 
-            categories();
+        [
 
-        }
+            'For quotation',
 
-        $('staffLabel').textContent = DEMO
+            requests.filter(r =>
 
-            ? 'Demo staff preview — not authenticated'
+                [
 
-            : 'Authenticated staff';
+                    'Request Received',
 
-        $('stats').innerHTML = [
+                    'For Quotation'
 
-            [
+                ].includes(r.status)
 
-                'Total requests',
+            ).length
 
-                requests.length
+        ],
 
-            ],
+        [
 
-            [
+            'Production',
 
-                'For quotation',
+            requests.filter(
 
-                requests.filter(r =>
+                r => r.status === 'For Production'
 
-                    [
+            ).length
 
-                        'Request Received',
+        ],
 
-                        'For Quotation'
+        [
 
-                    ].includes(r.status)
+            'Completed',
 
-                ).length
+            requests.filter(
 
-            ],
+                r => r.status === 'Completed'
 
-            [
+            ).length
 
-                'Production',
+        ]
 
-                requests.filter(
+    ].map(([n, v]) => `
 
-                    r => r.status === 'For Production'
+        <div class="stat">
 
-                ).length
+            ${n}
 
-            ],
+            <b>${v}</b>
 
-            [
+        </div>
 
-                'Completed',
+    `).join('');
 
-                requests.filter(
+}
 
-                    r => r.status === 'Completed'
+/* ==================================================
+   V1.3 — ORDER SEARCH AND FILTERS
+   ================================================== */
 
-                ).length
+function populateStatusFilter() {
 
-            ]
+    $('orderStatusFilter').innerHTML =
 
-        ].map(([n, v]) => `
+        '<option value="">All statuses</option>' +
 
-            <div class="stat">
+        statuses.map(status => `
 
-                ${n}
+            <option value="${esc(status)}">
 
-                <b>${v}</b>
+                ${esc(status)}
 
-            </div>
+            </option>
 
         `).join('');
 
-        /* ORDER REQUESTS TABLE */
+}
 
-        $('orders').innerHTML = requests.length
+function getFilteredOrders() {
 
-            ? `
+    const search =
 
-                <table>
+        $('orderSearch').value
 
-                    <thead>
+            .trim()
 
-                        <tr>
+            .toLowerCase();
 
-                            <th>Reference / customer</th>
+    const status =
 
-                            <th>Requirements</th>
+        $('orderStatusFilter').value;
 
-                            <th>Status</th>
+    const from =
 
-                        </tr>
+        $('orderDateFrom').value;
 
-                    </thead>
+    const to =
 
-                    <tbody>
+        $('orderDateTo').value;
 
-                        ${requests.map(r => `
+    if (from && to && from > to) {
 
-                            <tr>
+        $('filterError').textContent =
 
-                                <td>
+            'The start date must not be after the end date.';
 
-                                    <b>
+        return [];
 
-                                        ${esc(r.reference)}
+    }
 
-                                    </b>
+    $('filterError').textContent = '';
 
-                                    <br>
+    return requests.filter(r => {
 
-                                    ${esc(r.name)}
+        const items = Array.isArray(r.items)
 
-                                    <br>
+            ? r.items
 
-                                    ${esc(r.company)}
+            : [];
 
-                                    <br>
+        const searchable = [
 
-                                    ${esc(r.email)}
+            r.reference,
 
-                                    <br>
+            r.name,
 
-                                    ${esc(r.phone)}
+            r.company,
 
-                                </td>
+            r.email,
 
-                                <td>
+            r.phone,
 
-                                    ${(r.items || []).map(i => `
+            r.notes,
 
-                                        ${esc(i.name)}
+            r.status,
 
-                                        ×
+            r.fulfillment,
 
-                                        ${esc(i.quantity)}
+            ...items.flatMap(i => [
 
-                                        —
+                i.name,
 
-                                        ${esc(i.branding)},
+                i.product_name,
 
-                                        ${esc(i.color)}
+                i.branding,
 
-                                        <br>
+                i.color,
 
-                                        ${esc(i.notes)}
+                i.notes
 
-                                    `).join('<br>')}
+            ])
 
-                                    <br>
+        ]
 
-                                    ${esc(r.deadline)}
+        .map(value => String(value ?? ''))
 
-                                    ·
+        .join(' ')
 
-                                    ${esc(r.fulfillment)}
+        .toLowerCase();
 
-                                    <br>
+        const orderDate = dateKey(r.created_at);
+
+        const matchesSearch =
+
+            !search ||
+
+            search.split(/\s+/).every(
+
+                term => searchable.includes(term)
+
+            );
+
+        const matchesStatus =
+
+            !status ||
+
+            r.status === status;
+
+        const matchesFrom =
+
+            !from ||
+
+            (orderDate && orderDate >= from);
+
+        const matchesTo =
+
+            !to ||
+
+            (orderDate && orderDate <= to);
+
+        return (
+
+            matchesSearch &&
+
+            matchesStatus &&
+
+            matchesFrom &&
+
+            matchesTo
+
+        );
+
+    });
+
+}
+
+/* ==================================================
+   RENDER ORDER ITEMS
+   ================================================== */
+
+function renderOrderItems(items) {
+
+    if (!Array.isArray(items) || !items.length) {
+
+        return '<span class="muted">No item details available</span>';
+
+    }
+
+    return items.map(i => `
+
+        <div class="order-item">
+
+            <div class="order-item-name">
+
+                ${esc(i.name || i.product_name || 'Product')}
+
+                × ${esc(i.quantity)}
+
+            </div>
+
+            <div class="order-detail">
+
+                ${esc(i.branding || 'Branding to confirm')}
+
+                · ${esc(i.color || 'Color to confirm')}
+
+            </div>
+
+            ${
+
+                i.notes
+
+                    ? `
+
+                        <div class="order-notes">
+
+                            ${esc(i.notes)}
+
+                        </div>
+
+                    `
+
+                    : ''
+
+            }
+
+        </div>
+
+    `).join('');
+
+}
+
+/* ==================================================
+   RENDER CUSTOMER ARTWORK
+   ================================================== */
+
+function renderArtwork(r) {
+
+    if (!r.artwork_path) {
+
+        return `
+
+            <span class="muted">
+
+                No artwork attached
+
+            </span>
+
+        `;
+
+    }
+
+    return `
+
+        <div class="artwork-box">
+
+            <div class="artwork-filename">
+
+                📎 ${esc(r.artwork_name || 'Customer artwork')}
+
+            </div>
+
+            <div class="artwork-actions">
+
+                <a
+
+                    class="artwork-view"
+
+                    href="/api/ordering?action=artwork&id=${encodeURIComponent(r.id)}"
+
+                    target="_blank"
+
+                    rel="noopener noreferrer"
+
+                >
+
+                    View Artwork
+
+                </a>
+
+                <a
+
+                    class="artwork-download"
+
+                    href="/api/ordering?action=artwork&id=${encodeURIComponent(r.id)}&download=1"
+
+                >
+
+                    Download
+
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* ==================================================
+   RENDER FILTERED ORDER TABLE
+   ================================================== */
+
+function renderOrders() {
+
+    if (!staff) return;
+
+    filteredRequests = getFilteredOrders();
+
+    $('orderCount').textContent =
+
+        `Showing ${filteredRequests.length} of ${requests.length} loaded orders`;
+
+    $('exportOrders').disabled =
+
+        filteredRequests.length === 0 ||
+
+        loadingAdmin ||
+
+        updatingStatus;
+
+    if (!filteredRequests.length) {
+
+        $('orders').innerHTML = `
+
+            <div class="empty-state">
+
+                <strong>
+
+                    ${requests.length
+
+                        ? 'No matching orders'
+
+                        : 'No order requests yet'}
+
+                </strong>
+
+                ${requests.length
+
+                    ? 'Try changing your search or filters.'
+
+                    : 'New customer quotation requests will appear here.'}
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    $('orders').innerHTML = `
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Reference / Customer</th>
+
+                    <th>Date received</th>
+
+                    <th>Requirements</th>
+
+                    <th>Order status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                ${filteredRequests.map(r => `
+
+                    <tr>
+
+                        <td>
+
+                            <div class="order-reference">
+
+                                ${esc(r.reference)}
+
+                            </div>
+
+                            <strong>
+
+                                ${esc(r.name)}
+
+                            </strong>
+
+                            <div class="order-company">
+
+                                ${esc(r.company)}
+
+                            </div>
+
+                            <div class="order-contact">
+
+                                ${esc(r.email)}
+
+                            </div>
+
+                            <div class="order-contact">
+
+                                ${esc(r.phone)}
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="order-date">
+
+                                ${esc(formatDateTime(r.created_at))}
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            ${renderOrderItems(r.items)}
+
+                            <div class="order-meta">
+
+                                <b>Required date:</b>
+
+                                ${esc(formatDate(r.deadline))}
+
+                            </div>
+
+                            <div class="order-meta">
+
+                                <b>Fulfillment:</b>
+
+                                ${esc(r.fulfillment || 'Not specified')}
+
+                            </div>
+
+                            ${r.notes ? `
+
+                                <div class="order-notes">
 
                                     ${esc(r.notes)}
 
-                                    <br>
+                                </div>
 
-                                    ${r.artwork_path ? `
+                            ` : ''}
 
-                                        <div class="artwork-box">
+                            ${renderArtwork(r)}
 
-                                            <div class="artwork-filename">
+                        </td>
 
-                                                📎
+                        <td>
 
-                                                ${esc(
+                            <select
 
-                                                    r.artwork_name ||
+                                class="status-select"
 
-                                                    'Customer artwork'
+                                aria-label="Order status"
 
-                                                )}
+                                data-status="${esc(r.id)}"
 
-                                            </div>
+                                data-current="${esc(r.status)}"
 
-                                            <div class="artwork-actions">
+                                ${updatingStatus || loadingAdmin
 
-                                                <a
+                                    ? 'disabled'
 
-                                                    class="artwork-view"
+                                    : ''}
 
-                                                    href="/api/ordering?action=artwork&id=${encodeURIComponent(r.id)}"
+                            >
 
-                                                    target="_blank"
+                                ${statuses.map(s => `
 
-                                                    rel="noopener noreferrer"
+                                    <option
 
-                                                >
+                                        value="${esc(s)}"
 
-                                                    View Artwork
+                                        ${s === r.status
 
-                                                </a>
+                                            ? 'selected'
 
-                                                <a
-
-                                                    class="artwork-download"
-
-                                                    href="/api/ordering?action=artwork&id=${encodeURIComponent(r.id)}&download=1"
-
-                                                >
-
-                                                    Download
-
-                                                </a>
-
-                                            </div>
-
-                                        </div>
-
-                                    ` : `
-
-                                        <span class="muted">
-
-                                            No artwork attached
-
-                                        </span>
-
-                                    `}
-
-                                </td>
-
-                                <td>
-
-                                    <select
-
-                                        aria-label="Order status"
-
-                                        data-status="${esc(r.id)}"
+                                            : ''}
 
                                     >
 
-                                        ${statuses.map(s => `
+                                        ${esc(s)}
 
-                                            <option
+                                    </option>
 
-                                                ${s === r.status
+                                `).join('')}
 
-                                                    ? 'selected'
+                            </select>
 
-                                                    : ''}
+                        </td>
 
-                                            >
+                    </tr>
 
-                                                ${esc(s)}
+                `).join('')}
 
-                                            </option>
+            </tbody>
 
-                                        `).join('')}
+        </table>
 
-                                    </select>
+    `;
 
-                                </td>
+}
 
-                            </tr>
+/* ==================================================
+   FILTER EVENTS
+   ================================================== */
 
-                        `).join('')}
+function updateFilters() {
 
-                    </tbody>
+    if (!staff) return;
 
-                </table>
+    renderOrders();
 
-            `
+}
 
-            : '<p>No requests yet.</p>';
+$('orderSearch').oninput = updateFilters;
 
-        /* PRODUCT MANAGEMENT TABLE */
+$('orderStatusFilter').onchange = updateFilters;
 
-        $('manageList').innerHTML = `
+function clearActiveDatePreset() {
+
+    document
+
+        .querySelectorAll('[data-period]')
+
+        .forEach(btn =>
+
+            btn.classList.remove('active')
+
+        );
+
+}
+
+$('orderDateFrom').onchange = () => {
+
+    clearActiveDatePreset();
+
+    updateFilters();
+
+};
+
+$('orderDateTo').onchange = () => {
+
+    clearActiveDatePreset();
+
+    updateFilters();
+
+};
+
+/* ==================================================
+   QUICK DATE FILTERS
+   ================================================== */
+
+function setDatePreset(period) {
+
+    const today = dateKey(new Date());
+
+    let from = '';
+
+    let to = '';
+
+    if (period === 'today') {
+
+        from = today;
+
+        to = today;
+
+    }
+
+    if (period === 'week') {
+
+        const date = new Date(
+
+            today + 'T00:00:00Z'
+
+        );
+
+        const day = date.getUTCDay();
+
+        const mondayOffset =
+
+            day === 0 ? -6 : 1 - day;
+
+        from = offsetDateKey(
+
+            today,
+
+            mondayOffset
+
+        );
+
+        to = today;
+
+    }
+
+    if (period === 'month') {
+
+        from = today.slice(0, 7) + '-01';
+
+        to = today;
+
+    }
+
+    $('orderDateFrom').value = from;
+
+    $('orderDateTo').value = to;
+
+    document
+
+        .querySelectorAll('[data-period]')
+
+        .forEach(btn => {
+
+            btn.classList.toggle(
+
+                'active',
+
+                btn.dataset.period === period
+
+            );
+
+        });
+
+    updateFilters();
+
+}
+
+document
+
+    .querySelectorAll('[data-period]')
+
+    .forEach(btn => {
+
+        btn.onclick = () => {
+
+            if (!staff) return;
+
+            setDatePreset(btn.dataset.period);
+
+        };
+
+    });
+
+/* ==================================================
+   CLEAR ALL ORDER FILTERS
+   ================================================== */
+
+function clearOrderFilters() {
+
+    $('orderSearch').value = '';
+
+    $('orderStatusFilter').value = '';
+
+    $('orderDateFrom').value = '';
+
+    $('orderDateTo').value = '';
+
+    $('filterError').textContent = '';
+
+    document
+
+        .querySelectorAll('[data-period]')
+
+        .forEach(btn => {
+
+            btn.classList.toggle(
+
+                'active',
+
+                btn.dataset.period === 'all'
+
+            );
+
+        });
+
+    if (staff) {
+
+        renderOrders();
+
+    }
+
+}
+
+$('clearOrderFilters').onclick = clearOrderFilters;
+
+/* ==================================================
+   V1.3 — CSV EXPORT
+   ================================================== */
+
+function csvCell(value) {
+
+    let text = String(value ?? '');
+
+    /*
+       Prevent spreadsheet formula injection
+       when opening exported customer data.
+    */
+
+    if (
+
+        /^[\s\uFEFF]*[=+\-@]/.test(text) ||
+
+        /^[\t\r\n]/.test(text)
+
+    ) {
+
+        text = "'" + text;
+
+    }
+
+    return '"' +
+
+        text.replace(/"/g, '""') +
+
+        '"';
+
+}
+
+function exportOrderCSV() {
+
+    if (
+
+        !staff ||
+
+        loadingAdmin ||
+
+        updatingStatus
+
+    ) {
+
+        return;
+
+    }
+
+    const rowsToExport = getFilteredOrders();
+
+    if (!rowsToExport.length) {
+
+        message(
+
+            'adminStatus',
+
+            'No matching orders to export.',
+
+            true
+
+        );
+
+        return;
+
+    }
+
+    const proceed = window.confirm(
+
+        `Export ${rowsToExport.length} matching order(s)?\n\n` +
+
+        'The CSV contains customer contact information. ' +
+
+        'Keep the file secure and use it only for authorized business purposes.'
+
+    );
+
+    if (!proceed) return;
+
+    const headers = [
+
+        'Order Reference',
+
+        'Date Received (PH Time)',
+
+        'Customer Name',
+
+        'Company',
+
+        'Email',
+
+        'Mobile Number',
+
+        'Products',
+
+        'Total Quantity',
+
+        'Product Customization',
+
+        'Required Date',
+
+        'Fulfillment',
+
+        'Project Requirements',
+
+        'Artwork Filename',
+
+        'Order Status'
+
+    ];
+
+    const rows = rowsToExport.map(r => {
+
+        const items = Array.isArray(r.items)
+
+            ? r.items
+
+            : [];
+
+        const productNames = items.map(i =>
+
+            `${i.name || i.product_name || 'Product'} x ${i.quantity ?? ''}`
+
+        ).join('; ');
+
+        const totalQuantity = items.reduce(
+
+            (sum, i) => {
+
+                const quantity = Number(i.quantity);
+
+                return sum +
+
+                    (Number.isFinite(quantity)
+
+                        ? quantity
+
+                        : 0);
+
+            },
+
+            0
+
+        );
+
+        const customization = items.map(i =>
+
+            [
+
+                i.name || i.product_name || 'Product',
+
+                i.branding || '',
+
+                i.color || '',
+
+                i.notes || ''
+
+            ].filter(Boolean).join(' | ')
+
+        ).join('; ');
+
+        return [
+
+            r.reference,
+
+            formatDateTime(r.created_at),
+
+            r.name,
+
+            r.company,
+
+            r.email,
+
+            r.phone,
+
+            productNames,
+
+            totalQuantity,
+
+            customization,
+
+            r.deadline || '',
+
+            r.fulfillment,
+
+            r.notes,
+
+            r.artwork_name || '',
+
+            r.status
+
+        ];
+
+    });
+
+    const csv = [
+
+        headers,
+
+        ...rows
+
+    ]
+
+    .map(row =>
+
+        row.map(csvCell).join(',')
+
+    )
+
+    .join('\r\n');
+
+    /*
+       UTF-8 BOM helps preserve Filipino names
+       and special characters in Excel.
+    */
+
+    const blob = new Blob(
+
+        ['\uFEFF', csv],
+
+        {
+
+            type: 'text/csv;charset=utf-8;'
+
+        }
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+
+    link.download =
+
+        `ADS-Empire-Orders-${dateKey(new Date())}.csv`;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+    message(
+
+        'adminStatus',
+
+        `CSV generated for ${rowsToExport.length} order(s).`
+
+    );
+
+}
+
+$('exportOrders').onclick = exportOrderCSV;
+
+/* ==================================================
+   PRODUCT MANAGEMENT TABLE
+   ================================================== */
+
+function renderProductsTable() {
+
+    $('manageList').innerHTML = products.length
+
+        ? `
 
             <table>
 
@@ -2768,7 +4375,11 @@ async function renderAdmin() {
 
                                     <div>
 
-                                        ${esc(p.name)}
+                                        <strong>
+
+                                            ${esc(p.name)}
+
+                                        </strong>
 
                                         <br>
 
@@ -2824,179 +4435,405 @@ async function renderAdmin() {
 
             </table>
 
-        `;
+        `
 
-        /* CUSTOMER RECORDS */
+        : '<p>No products yet.</p>';
 
-        const customers = [
+}
 
-            ...new Map(
+/* ==================================================
+   CUSTOMER RECORDS TABLE
+   ================================================== */
 
-                requests.map(r => [
+function renderCustomers() {
 
-                    String(r.email).toLowerCase(),
+    const customerMap = new Map();
 
-                    r
+    for (const r of requests) {
 
-                ])
+        const key =
 
-            ).values()
+            String(r.email || r.id)
 
-        ];
+                .trim()
 
-        $('customers').innerHTML = customers.length
+                .toLowerCase();
 
-            ? `
+        if (!customerMap.has(key)) {
 
-                <table>
+            customerMap.set(key, r);
 
-                    <thead>
+        }
+
+    }
+
+    const customers = [
+
+        ...customerMap.values()
+
+    ];
+
+    $('customers').innerHTML = customers.length
+
+        ? `
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Company</th>
+
+                        <th>Contact</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    ${customers.map(r => `
 
                         <tr>
 
-                            <th>Name</th>
+                            <td>
 
-                            <th>Company</th>
+                                ${esc(r.name)}
 
-                            <th>Contact</th>
+                            </td>
+
+                            <td>
+
+                                ${esc(r.company)}
+
+                            </td>
+
+                            <td>
+
+                                ${esc(r.email)}
+
+                                <br>
+
+                                ${esc(r.phone)}
+
+                            </td>
 
                         </tr>
 
-                    </thead>
+                    `).join('')}
 
-                    <tbody>
+                </tbody>
 
-                        ${customers.map(r => `
+            </table>
 
-                            <tr>
+        `
 
-                                <td>
+        : '<p>No customer records yet.</p>';
 
-                                    ${esc(r.name)}
+}
 
-                                </td>
+/* ==================================================
+   REFRESH STAFF DASHBOARD
+   ================================================== */
 
-                                <td>
+async function renderAdmin() {
 
-                                    ${esc(r.company)}
+    if (!staff || loadingAdmin) return false;
 
-                                </td>
+    const generation = staffGeneration;
 
-                                <td>
+    loadingAdmin = true;
 
-                                    ${esc(r.email)}
+    const refreshButton = $('refreshOrders');
 
-                                    <br>
+    refreshButton.disabled = true;
 
-                                    ${esc(r.phone)}
+    refreshButton.textContent = 'Refreshing…';
 
-                                </td>
+    $('exportOrders').disabled = true;
 
-                            </tr>
+    $('orders')
 
-                        `).join('')}
+        .querySelectorAll('[data-status]')
 
-                    </tbody>
+        .forEach(select => {
 
-                </table>
+            select.disabled = true;
 
-            `
+        });
 
-            : '<p>No customer records yet.</p>';
+    try {
+
+        const data = await api('admin');
+
+        if (
+
+            !staff ||
+
+            generation !== staffGeneration
+
+        ) {
+
+            return false;
+
+        }
+
+        requests = Array.isArray(data.requests)
+
+            ? data.requests
+
+            : [];
+
+        products = Array.isArray(data.products)
+
+            ? data.products
+
+            : [];
+
+        lastRefresh = new Date();
+
+        $('staffLabel').textContent =
+
+            'Authenticated staff';
+
+        $('lastUpdated').textContent =
+
+            'Last updated: ' +
+
+            formatDateTime(lastRefresh) +
+
+            ' (PH time)';
+
+        categories();
+
+        renderStats();
+
+        renderProductsTable();
+
+        renderCustomers();
+
+        return true;
 
     } catch (err) {
 
-        message(
+        if (
 
-            'adminStatus',
+            staff &&
 
-            err.message,
+            generation === staffGeneration
 
-            true
+        ) {
 
-        );
+            if (!handleSessionError(err)) {
+
+                message(
+
+                    'adminStatus',
+
+                    'Unable to refresh dashboard: ' + err.message,
+
+                    true
+
+                );
+
+            }
+
+        }
+
+        return false;
+
+    } finally {
+
+        loadingAdmin = false;
+
+        refreshButton.disabled = false;
+
+        refreshButton.textContent = '↻ Refresh';
+
+        if (staff) {
+
+            renderOrders();
+
+            if (generation !== staffGeneration) {
+
+                renderAdmin();
+
+            }
+
+        }
 
     }
 
 }
 
-/* UPDATE ORDER STATUS */
+/* ==================================================
+   MANUAL ORDER REFRESH
+   ================================================== */
 
-$('orders').onchange = async e => {
+$('refreshOrders').onclick = async () => {
 
-    const s = e.target.closest('[data-status]');
+    if (
 
-    if (!s || !staff) return;
+        !staff ||
 
-    try {
+        loadingAdmin ||
 
-        if (DEMO) {
+        updatingStatus ||
 
-            const r = requests.find(
+        savingProduct
 
-                r => r.id === s.dataset.status
+    ) {
 
-            );
+        return;
 
-            if (r) r.status = s.value;
+    }
 
-        } else {
+    $('adminStatus').textContent = '';
 
-            await api('status', {
+    const refreshed = await renderAdmin();
 
-                id: s.dataset.status,
-
-                status: s.value
-
-            });
-
-        }
-
-        renderAdmin();
-
-    } catch (err) {
+    if (refreshed && staff) {
 
         message(
 
             'adminStatus',
 
-            err.message,
-
-            true
+            'Order records refreshed successfully.'
 
         );
-
-        renderAdmin();
 
     }
 
 };
 
-/* ADMIN TAB NAVIGATION */
+/* ==================================================
+   UPDATE ORDER STATUS
+   ================================================== */
 
-document.querySelector('.adminnav').onclick = e => {
+$('orders').onchange = async e => {
 
-    const b = e.target.closest('[data-tab]');
+    const select = e.target.closest('[data-status]');
 
-    if (b) {
+    if (
 
-        for (
+        !select ||
 
-            const tab of [
+        !staff ||
 
-                'requests',
+        updatingStatus ||
 
-                'manage',
+        loadingAdmin
 
-                'customers'
+    ) {
 
-            ]
+        return;
+
+    }
+
+    const id = select.dataset.status;
+
+    const status = select.value;
+
+    const generation = staffGeneration;
+
+    updatingStatus = true;
+
+    $('refreshOrders').disabled = true;
+
+    $('exportOrders').disabled = true;
+
+    $('orders')
+
+        .querySelectorAll('[data-status]')
+
+        .forEach(control => {
+
+            control.disabled = true;
+
+        });
+
+    try {
+
+        await api('status', {
+
+            id,
+
+            status
+
+        });
+
+        if (
+
+            !staff ||
+
+            generation !== staffGeneration
 
         ) {
 
-            $(tab + 'Tab').hidden =
+            return;
 
-                tab !== b.dataset.tab;
+        }
+
+        const order = requests.find(
+
+            r => r.id === id
+
+        );
+
+        if (order) {
+
+            order.status = status;
+
+        }
+
+        renderStats();
+
+        renderOrders();
+
+        message(
+
+            'adminStatus',
+
+            'Order status updated successfully.'
+
+        );
+
+    } catch (err) {
+
+        if (
+
+            staff &&
+
+            generation === staffGeneration &&
+
+            !handleSessionError(err)
+
+        ) {
+
+            message(
+
+                'adminStatus',
+
+                err.message,
+
+                true
+
+            );
+
+        }
+
+    } finally {
+
+        updatingStatus = false;
+
+        $('refreshOrders').disabled = loadingAdmin;
+
+        if (staff) {
+
+            renderOrders();
 
         }
 
@@ -3004,17 +4841,9 @@ document.querySelector('.adminnav').onclick = e => {
 
 };
 
-/* ==========================================
-   PRODUCT IMAGE UPLOAD FUNCTIONS
-   ========================================== */
-
-let pendingImage = null;
-
-let previewObjectURL = null;
-
-let savingProduct = false;
-
-/* IMAGE PREVIEW */
+/* ==================================================
+   PRODUCT IMAGE PREVIEW
+   ================================================== */
 
 function showProductImage(url, label) {
 
@@ -3040,7 +4869,9 @@ function showProductImage(url, label) {
 
     if (url instanceof File) {
 
-        previewObjectURL = URL.createObjectURL(url);
+        previewObjectURL =
+
+            URL.createObjectURL(url);
 
         $('previewPhoto').src = previewObjectURL;
 
@@ -3056,11 +4887,25 @@ function showProductImage(url, label) {
 
 }
 
-/* VALIDATE SELECTED IMAGE */
+/* ==================================================
+   VALIDATE PRODUCT IMAGE
+   ================================================== */
 
 function selectProductImage(file) {
 
-    if (!file || savingProduct) return;
+    if (
+
+        !staff ||
+
+        !file ||
+
+        savingProduct
+
+    ) {
+
+        return;
+
+    }
 
     if (
 
@@ -3090,7 +4935,9 @@ function selectProductImage(file) {
 
             'imageStatus',
 
-            'Choose a JPG, PNG or WEBP image up to 3 MB.',
+            'Choose a JPG, PNG or WEBP image up to 3 MB. ' +
+
+            'Your previous image selection has not changed.',
 
             true
 
@@ -3102,7 +4949,13 @@ function selectProductImage(file) {
 
     pendingImage = file;
 
-    showProductImage(file, file.name);
+    showProductImage(
+
+        file,
+
+        file.name
+
+    );
 
     message(
 
@@ -3114,15 +4967,15 @@ function selectProductImage(file) {
 
 }
 
-/* FILE INPUT */
-
 $('productImage').onchange = e => {
 
     selectProductImage(e.target.files[0]);
 
 };
 
-/* DRAG AND DROP */
+/* ==================================================
+   PRODUCT IMAGE DRAG AND DROP
+   ================================================== */
 
 const dropZone = $('imageDrop');
 
@@ -3142,7 +4995,7 @@ for (
 
         e.preventDefault();
 
-        if (!savingProduct) {
+        if (staff && !savingProduct) {
 
             dropZone.classList.add('dragover');
 
@@ -3176,21 +5029,27 @@ for (
 
 dropZone.addEventListener('drop', e => {
 
-    if (!savingProduct) {
+    if (staff && !savingProduct) {
 
         $('productImage').value = '';
 
-        selectProductImage(e.dataTransfer.files[0]);
+        selectProductImage(
+
+            e.dataTransfer.files[0]
+
+        );
 
     }
 
 });
 
-/* REMOVE PRODUCT IMAGE */
+/* ==================================================
+   REMOVE PRODUCT IMAGE
+   ================================================== */
 
 $('removeImage').onclick = () => {
 
-    if (savingProduct) return;
+    if (!staff || savingProduct) return;
 
     pendingImage = null;
 
@@ -3210,7 +5069,9 @@ $('removeImage').onclick = () => {
 
 };
 
-/* RESET PRODUCT FORM */
+/* ==================================================
+   RESET PRODUCT FORM
+   ================================================== */
 
 function resetProductForm() {
 
@@ -3228,13 +5089,29 @@ function resetProductForm() {
 
 }
 
-/* EDIT EXISTING PRODUCT */
+/* ==================================================
+   EDIT PRODUCT
+   ================================================== */
 
 $('manageList').onclick = e => {
 
     const b = e.target.closest('[data-edit]');
 
-    if (!b || !staff || savingProduct) return;
+    if (
+
+        !b ||
+
+        !staff ||
+
+        savingProduct ||
+
+        loadingAdmin
+
+    ) {
+
+        return;
+
+    }
 
     const p = products.find(
 
@@ -3268,7 +5145,9 @@ $('manageList').onclick = e => {
 
     ) {
 
-        f.elements[key].value = p[key] ?? '';
+        f.elements[key].value =
+
+            p[key] ?? '';
 
     }
 
@@ -3292,11 +5171,13 @@ $('manageList').onclick = e => {
 
 };
 
-/* CLEAR PRODUCT FORM */
+/* ==================================================
+   CLEAR PRODUCT FORM
+   ================================================== */
 
 $('resetProduct').onclick = () => {
 
-    if (!savingProduct) {
+    if (staff && !savingProduct) {
 
         resetProductForm();
 
@@ -3304,15 +5185,29 @@ $('resetProduct').onclick = () => {
 
 };
 
-/* ==========================================
-   SAVE PRODUCT AND UPLOAD PRODUCT IMAGE
-   ========================================== */
+/* ==================================================
+   SAVE PRODUCT AND UPLOAD IMAGE
+   ================================================== */
 
 $('productForm').onsubmit = async e => {
 
     e.preventDefault();
 
-    if (!staff || savingProduct) return;
+    if (
+
+        !staff ||
+
+        savingProduct ||
+
+        loadingAdmin ||
+
+        updatingStatus
+
+    ) {
+
+        return;
+
+    }
 
     const f = e.target;
 
@@ -3358,7 +5253,12 @@ $('productForm').onsubmit = async e => {
 
     savingProduct = true;
 
-    /* Retain product ID if a retry is needed */
+    const generation = staffGeneration;
+
+    /*
+       Retain the product ID if saving needs
+       to be retried.
+    */
 
     f.elements.id.value = product.id;
 
@@ -3386,7 +5286,7 @@ $('productForm').onsubmit = async e => {
 
     const btn = f.querySelector(
 
-        'button:not([type="button"])'
+        'button[type="submit"]'
 
     );
 
@@ -3404,37 +5304,7 @@ $('productForm').onsubmit = async e => {
 
     try {
 
-        if (DEMO) {
-
-            if (pendingImage) {
-
-                throw Error(
-
-                    'Image uploads require the live backend.'
-
-                );
-
-            }
-
-            const i = products.findIndex(
-
-                x => x.id === product.id
-
-            );
-
-            if (i >= 0) {
-
-                products[i] = product;
-
-            } else {
-
-                products.push(product);
-
-            }
-
-        } else if (pendingImage) {
-
-            /* Upload image and product data */
+        if (pendingImage) {
 
             const payload = new FormData();
 
@@ -3458,35 +5328,67 @@ $('productForm').onsubmit = async e => {
 
         } else {
 
-            /* Save product without a new image */
-
             await api('product', product);
+
+        }
+
+        if (
+
+            !staff ||
+
+            generation !== staffGeneration
+
+        ) {
+
+            return;
 
         }
 
         resetProductForm();
 
-        await renderAdmin();
+        const refreshed = await renderAdmin();
 
-        message(
+        if (staff) {
 
-            'adminStatus',
+            message(
 
-            'Product saved successfully.'
+                'adminStatus',
 
-        );
+                refreshed
+
+                    ? 'Product saved successfully.'
+
+                    : 'Product saved. Use Refresh to retrieve the updated records.',
+
+                !refreshed
+
+            );
+
+        }
 
     } catch (err) {
 
-        message(
+        if (
 
-            'adminStatus',
+            staff &&
 
-            err.message,
+            generation === staffGeneration &&
 
-            true
+            !handleSessionError(err)
 
-        );
+        ) {
+
+            message(
+
+                'adminStatus',
+
+                err.message,
+
+                true
+
+            );
+
+        }
 
     } finally {
 
@@ -3504,67 +5406,37 @@ $('productForm').onsubmit = async e => {
 
 };
 
-/* ==========================================
+/* ==================================================
    INITIALIZE APPLICATION
-   ========================================== */
+   ================================================== */
 
 async function init() {
 
-    if (DEMO) {
+    populateStatusFilter();
 
-        $('modeNotice').textContent =
+    $('exportOrders').disabled = true;
 
-            'DEMO PREVIEW — sample products only. ' +
+    $('modeNotice').textContent =
 
-            'Use fictional contact details. ' +
+        'Online quotation requests';
 
-            'Changes are temporary and disappear on reload. ' +
+    try {
 
-            'No requests or files are sent.';
+        products = await api('products');
 
-        const b = document.createElement('button');
-
-        b.textContent = 'Open demo admin';
-
-        b.type = 'button';
-
-        b.className = 'primary';
-
-        b.onclick = () => {
-
-            staff = true;
-
-            openAdmin();
-
-        };
-
-        $('loginForm').hidden = true;
-
-        $('loginPanel').append(b);
-
-        $('loginPanel').querySelector('h3').textContent =
-
-            'Demo staff preview';
-
-    } else {
-
-        $('modeNotice').textContent =
-
-            'Online quotation requests';
-
-        try {
-
-            products = await api('products');
-
-        } catch (err) {
+        if (!Array.isArray(products)) {
 
             products = [];
 
-            $('modeNotice').textContent =
-
-                'Catalog unavailable. Please contact ADS Empire.';
-
         }
+
+    } catch (err) {
+
+        products = [];
+
+        $('modeNotice').textContent =
+
+            'Catalog unavailable. Please contact ADS Empire.';
 
     }
 
