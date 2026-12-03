@@ -45,6 +45,97 @@ module.exports = async function handler(req,res){
    if(file&&typeof file!=='string'&&file.size){if(file.size>3*1024*1024)fail(413,'Artwork must be under 3 MB.');const buf=Buffer.from(await file.arrayBuffer());const types={'application/pdf':['pdf',buf.subarray(0,5).toString()==='%PDF-'],'image/png':['png',buf.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))],'image/jpeg':['jpg',buf[0]===255&&buf[1]===216&&buf[2]===255]};const kind=types[file.type];if(!kind||!kind[1])fail(400,'Invalid artwork format.');path=randomUUID()+'.'+kind[0];artworkName=str(file.name,255);const upload=await fetch(URL_BASE+'/storage/v1/object/customer-artworks/'+path,{method:'POST',headers:{apikey:SERVICE,Authorization:'Bearer '+SERVICE,'Content-Type':file.type},body:buf});if(!upload.ok)fail(502,'Artwork upload failed.');}
    try{const reference=await call('/rest/v1/rpc/submit_order_request',{key:SERVICE,method:'POST',body:{payload:{name,email,phone,company:get('company',150),fulfillment,deadline:deadline||null,notes:get('notes',3000),artwork_name:artworkName,artwork_path:path,items}}});return res.status(200).json({reference});}catch(e){if(path)await call('/storage/v1/object/customer-artworks',{key:SERVICE,method:'DELETE',body:{prefixes:[path]}}).catch(()=>{});throw e;}
   }
+   // Secure customer artwork viewing and download
+if (req.method === 'GET' && action === 'artwork') {
+
+    const token = await adminToken(req);
+
+    const params = new URL(
+        req.url,
+        'https://local.invalid'
+    ).searchParams;
+
+    const id = params.get('id');
+    const download = params.get('download') === '1';
+
+    if (!uuid(id)) {
+        fail(400, 'Invalid order ID.');
+    }
+
+    const orders = await rest(
+        'order_requests',
+        '?select=artwork_path,artwork_name&id=eq.' + id,
+        { token }
+    );
+
+    if (!orders.length || !orders[0].artwork_path) {
+        fail(404, 'Artwork not found.');
+    }
+
+    const order = orders[0];
+
+    const path = order.artwork_path
+        .split('/')
+        .map(encodeURIComponent)
+        .join('/');
+
+    const response = await fetch(
+        URL_BASE +
+        '/storage/v1/object/authenticated/customer-artworks/' +
+        path,
+        {
+            headers: {
+                apikey: ANON,
+                Authorization: 'Bearer ' + token
+            }
+        }
+    );
+
+    if (!response.ok) {
+        fail(404, 'Unable to retrieve artwork.');
+    }
+
+    const mime = (
+        response.headers.get('content-type') || ''
+    ).split(';')[0].trim().toLowerCase();
+
+    const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'application/pdf'
+    ];
+
+    const safeType = allowedTypes.includes(mime);
+
+    const filename = encodeURIComponent(
+        order.artwork_name || 'artwork'
+    ).replace(/['()*]/g, c =>
+        '%' + c.charCodeAt(0).toString(16).toUpperCase()
+    );
+
+    const disposition =
+        download || !safeType ? 'attachment' : 'inline';
+
+    res.setHeader(
+        'Content-Type',
+        safeType ? mime : 'application/octet-stream'
+    );
+
+    res.setHeader(
+        'Content-Disposition',
+        disposition + "; filename*=UTF-8''" + filename
+    );
+
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+
+    const buffer = Buffer.from(
+        await response.arrayBuffer()
+    );
+
+    return res.status(200).send(buffer);
+}
   if(req.method==='GET'&&action==='admin'){
    const token=await adminToken(req);const [rows,products]=await Promise.all([rest('order_requests','?select=*,customers(name,company,email,phone),order_items(*)&order=created_at.desc',{token}),catalog(token,true)]);
    const requests=rows.map(({customers,order_items,...r})=>({...r,...customers,items:order_items}));return res.status(200).json({requests,products});
