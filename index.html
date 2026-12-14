@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADS Empire | Corporate Giveaways</title>
+<title>ADS Empire | Corporate Giveaways &amp; Signage</title>
 <style>
 /* ==================================================
    ADS EMPIRE CORPORATION
@@ -1137,6 +1137,8 @@ tbody tr:hover {
         <nav class="links">
             <a href="#home">Home</a>
             <a href="#products">Products</a>
+            <a href="#signage">Signage Quotation</a>
+            <a href="#payment">Payment</a>
             <a href="#contact">Contact</a>
             <a href="#admin" id="adminLink">Staff</a>
             <button class="primary" id="cartButton">
@@ -1158,7 +1160,7 @@ tbody tr:hover {
             </span>
             <h1>Make your brand memorable.</h1>
             <p>
-                Corporate giveaways customized for your business.
+                Corporate giveaways and custom signage solutions for your business.
                 Shop customized products, add items to your cart and check out. Final pricing is subject to confirmation.
             </p>
             <a
@@ -1167,6 +1169,7 @@ tbody tr:hover {
             >
                 Browse Products →
             </a>
+            <a href="#signage" class="hero-button outline">Request Signage Quotation</a>
         </div>
     </section>
     <!-- PRODUCT CATALOG -->
@@ -1199,6 +1202,22 @@ tbody tr:hover {
             aria-live="polite"
         ></div>
     </section>
+<section class="container" id="signage">
+<span class="tag">Signage fabrication</span><h2>Request a signage quotation</h2>
+<p class="muted">Tell us about your project. Our team will prepare a customized quotation based on your requirements.</p>
+<div class="panel"><form id="signageForm">
+<div class="row"><label>Full name<input name="name" required maxlength="120"></label><label>Company<input name="company" required maxlength="160"></label></div>
+<div class="row"><label>Email<input name="email" type="email" required maxlength="200"></label><label>Mobile number<input name="phone" type="tel" required maxlength="40"></label></div>
+<div class="row"><label>Signage type<select name="type" required><option value="">Select signage type</option><option>Acrylic build-up letters</option><option>Lightbox signage</option><option>Stainless steel signage</option><option>ACP signage</option><option>LED neon signage</option><option>Directional signage</option><option>Other / recommend a type</option></select></label><label>Quantity<input name="quantity" type="number" min="1" max="100000" value="1" required></label></div>
+<div class="row"><label>Width (optional)<input name="width" type="number" min="0.01" max="100000" step="any"></label><label>Height (optional)<input name="height" type="number" min="0.01" max="100000" step="any"></label><label>Unit<select name="unit"><option>ft</option><option>in</option><option>cm</option><option>m</option></select></label></div>
+<div class="row"><label>Preferred material<input name="material" maxlength="100" placeholder="Acrylic, ACP, stainless steel, etc."></label><label>Illumination<select name="lighting"><option>To be advised</option><option>Non-illuminated</option><option>Front-lit</option><option>Back-lit</option></select></label></div>
+<div class="row"><label>Installation<select name="installation"><option>Installation required</option><option>Fabrication only</option><option>To be confirmed</option></select></label><label>Target completion date<input name="deadline" type="date"></label></div>
+<label>Project / installation location<input name="location" required maxlength="250"></label>
+<label>Additional requirements<textarea name="details" rows="4" maxlength="700"></textarea></label>
+<label>Logo or reference design (optional, PDF / PNG / JPEG, up to 3 MB)<input name="artwork" type="file" accept=".pdf,.png,.jpg,.jpeg"></label>
+<label class="check"><input name="consent" type="checkbox" required> I agree that ADS Empire may use these details to respond to my quotation request. See the privacy notice below.</label>
+<button class="primary" type="submit">Submit quotation request</button><p id="signageStatus" class="status" role="status"></p>
+</form></div></section>
     <!-- HOW TO ORDER -->
     <section class="container">
         <h2>How to order</h2>
@@ -1230,7 +1249,7 @@ tbody tr:hover {
             <button id="backCart" class="outline" type="button">Back to cart / shop</button><div id="checkoutSummary" class="summary-block"></div>
             <h3>Checkout — customer and delivery details</h3>
             <p class="muted">
-                This is an order request. Final charges and acceptance require staff confirmation. No online payment is collected.
+                This is an order request. Final charges and acceptance require staff confirmation. Online payment is by manual Metrobank transfer after staff confirmation.
             </p>
             <form id="requestForm">
                 <div class="row">
@@ -1288,7 +1307,7 @@ tbody tr:hover {
                     </label>
                 </div>
                 <label id="deliveryFields" hidden>Complete delivery address<textarea name="delivery_address" maxlength="500" rows="3" autocomplete="street-address"></textarea></label>
-                <label>Preferred payment method<select name="payment_method" required><option value="">Select method</option><option>Bank Transfer</option><option>GCash</option><option>Maya</option><option>Pay at Office</option><option>To be confirmed</option></select></label>
+                <label>Preferred payment method<select name="payment_method" required><option value="">Select method</option><option value="Bank Transfer">Metrobank — Bank Transfer</option><option>Pay at Office</option><option>To be confirmed</option></select></label>
                 <label>
                     Project requirements
                     <textarea
@@ -1336,7 +1355,30 @@ tbody tr:hover {
     <!-- ==================================================
          CONTACT SECTION — FACEBOOK AND MESSENGER
          ================================================== -->
-    <section class="container" id="contact">
+    <section class="container" id="payment">
+<span class="tag">Payment center</span><h2>Metrobank payment &amp; proof of payment</h2>
+<p>Pay only after our staff confirms your final order or quotation amount and payment instructions.</p>
+<div class="panel" style="max-width:760px;margin:auto">
+<div style="background:#f2f6fc;padding:20px;border-radius:12px;color:#12356c;margin-bottom:20px">
+<h3 style="margin-top:0">Metrobank — Bank Transfer</h3>
+<p>Account name: <b>Ads Empire Corp.</b></p><p>Account number: <b>052-7-05252384-9</b></p>
+<button type="button" id="copyBank">Copy account number</button><p id="bankCopyStatus" role="status"></p>
+</div>
+<h3>Send proof of payment</h3>
+<p>Enter your payment details, copy the message, then open Messenger and attach your bank receipt or screenshot. Do not share passwords, PINs or OTPs.</p>
+<form id="proofForm">
+<label>Order / quotation reference<input id="proofOrder" required maxlength="80" placeholder="Your ADS Empire reference"></label>
+<label>Customer / company name<input id="proofName" required maxlength="120"></label>
+<label>Amount paid (PHP)<input id="proofAmount" type="number" min="0.01" step="0.01" required></label>
+<label>Payment date<input id="proofDate" type="date" required></label>
+<label>Bank transaction reference<input id="proofTransaction" required maxlength="100"></label>
+<button type="submit" class="primary">Prepare payment message</button>
+</form>
+<div id="proofReady" hidden style="margin-top:16px"><label>Message to send<textarea id="proofMessage" rows="7" readonly></textarea></label><button type="button" id="copyProof">Copy payment message</button> <a class="contact-button messenger-contact" href="https://m.me/104503404815770" target="_blank" rel="noopener noreferrer">Open Messenger &amp; attach receipt</a><p id="proofStatus" role="status"></p></div>
+<p class="muted">Your payment is pending verification until staff confirms receipt. Preparing a message does not submit or verify payment.</p>
+</div></section>
+
+<section class="container" id="contact">
         <span class="tag">Get in touch</span>
         <h2>Contact ADS Empire</h2>
         <p>
@@ -2083,7 +2125,7 @@ function categories() {
     const list = [
         ...new Set(
             products
-                .filter(p => p.active)
+                .filter(p => p.active && !(p.category === 'Signage' && p.name === 'Custom Signage Quotation'))
                 .map(p => p.category)
                 .filter(Boolean)
         )
@@ -2104,7 +2146,7 @@ function renderCatalog() {
     const q = $('search').value.toLowerCase().trim();
     const c = $('category').value;
     const list = products.filter(p =>
-        p.active &&
+        p.active && !(p.category === 'Signage' && p.name === 'Custom Signage Quotation') &&
         (!c || p.category === c) &&
         [
             p.name,
@@ -2179,7 +2221,7 @@ $('customForm').elements.quantity.oninput=updateDialogEstimate;$('closeDialog').
 $('customForm').onsubmit=e=>{e.preventDefault();if(!selected||submittingOrder)return;const d=Object.fromEntries(new FormData(e.target));const i={product_id:selected.id,name:selected.name,quantity:Number(d.quantity),color:d.color,branding:d.branding,notes:d.notes};const error=validateCart([i]);if(error){alert(error);return;}if(purchaseMode==='buy'){directItem=i;$('productDialog').close();showCheckout('buy');return;}if(cart.length>=30){alert('Maximum 30 cart lines.');return;}cart.push(i);persistCart();renderCart();$('productDialog').close();showCart();};
 $('cartItems').onclick=e=>{if(submittingOrder)return;const b=e.target.closest('[data-remove]');if(b){cart.splice(Number(b.dataset.remove),1);persistCart();renderCart();}};
 $('cartItems').onchange=e=>{const input=e.target.closest('[data-quantity]');if(!input||submittingOrder)return;const i=cart[Number(input.dataset.quantity)],p=productFor(i),q=Number(input.value);if(p&&Number.isSafeInteger(q)&&q>=p.moq&&q<=100000)i.quantity=q;else alert('Enter a valid quantity within the allowed range.');persistCart();renderCart();};
-$('requestForm').onsubmit=async e=>{e.preventDefault();if(submittingOrder)return;const items=checkoutItems().map(i=>({...i})),error=validateCart(items);if(error){message('requestStatus',error,true);return;}const form=e.target,fd=new FormData(form),file=fd.get('artwork');if(file?.size&&(file.size>3*1024*1024||!['application/pdf','image/png','image/jpeg'].includes(file.type))){message('requestStatus','Choose a PDF, PNG or JPEG up to 3 MB.',true);return;}if(fd.get('fulfillment')==='Delivery'&&!String(fd.get('delivery_address')||'').trim()){message('requestStatus','Enter complete delivery address.',true);return;}fd.set('items',JSON.stringify(items));submittingOrder=true;const controls=[...form.querySelectorAll('button,input,select,textarea')],old=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);message('requestStatus','Submitting order…');try{const result=await api('submit',fd);if(!result?.reference)throw Error('Missing order reference. Contact ADS Empire before retrying.');if(checkoutMode==='cart'){cart=[];persistCart();}else directItem=null;form.reset();updateDelivery();$('requestPanel').hidden=true;$('cartItems').hidden=true;$('cartReview').hidden=true;$('cart').querySelector('h2').textContent='Order received';$('submissionResult').innerHTML=`<h3>Order request received!</h3><p>Reference: <b>${esc(result.reference)}</b></p><p>Wait for staff confirmation before paying.</p><a class="contact-button facebook-link" href="https://m.me/104503404815770" target="_blank" rel="noopener noreferrer">Chat with us</a> <button id="shopAgain" class="primary">Continue shopping</button>`;$('submissionResult').hidden=false;$('shopAgain').onclick=showShop;renderCart();if(staff)renderAdmin();}catch(err){message('requestStatus',err.message,true);}finally{submittingOrder=false;controls.forEach((c,i)=>c.disabled=old[i]);}};
+$('requestForm').onsubmit=async e=>{e.preventDefault();if(submittingOrder)return;const items=checkoutItems().map(i=>({...i})),error=validateCart(items);if(error){message('requestStatus',error,true);return;}const form=e.target,fd=new FormData(form),file=fd.get('artwork');if(file?.size&&(file.size>3*1024*1024||!['application/pdf','image/png','image/jpeg'].includes(file.type))){message('requestStatus','Choose a PDF, PNG or JPEG up to 3 MB.',true);return;}if(fd.get('fulfillment')==='Delivery'&&!String(fd.get('delivery_address')||'').trim()){message('requestStatus','Enter complete delivery address.',true);return;}fd.set('items',JSON.stringify(items));submittingOrder=true;const controls=[...form.querySelectorAll('button,input,select,textarea')],old=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);message('requestStatus','Submitting order…');try{const result=await api('submit',fd);if(!result?.reference)throw Error('Missing order reference. Contact ADS Empire before retrying.');if(checkoutMode==='cart'){cart=[];persistCart();}else directItem=null;form.reset();updateDelivery();$('requestPanel').hidden=true;$('cartItems').hidden=true;$('cartReview').hidden=true;$('cart').querySelector('h2').textContent='Order received';$('submissionResult').innerHTML=`<h3>Order request received!</h3><p>Reference: <b>${esc(result.reference)}</b></p><p>Wait for staff confirmation before paying.</p><button type="button" id="goPayment">Payment details / send proof</button> <a class="contact-button facebook-link" href="https://m.me/104503404815770" target="_blank" rel="noopener noreferrer">Chat with us</a> <button id="shopAgain" class="primary">Continue shopping</button>`;$('submissionResult').hidden=false;$('shopAgain').onclick=showShop;$('goPayment').onclick=()=>openPayment(result.reference);renderCart();if(staff)renderAdmin();}catch(err){message('requestStatus',err.message,true);}finally{submittingOrder=false;controls.forEach((c,i)=>c.disabled=old[i]);}};
 
 /* ==================================================
    STAFF DASHBOARD NAVIGATION
@@ -2622,7 +2664,7 @@ function renderOrders() {
                             </div>
                             <div class="order-meta">
                                 <b>Fulfillment:</b>
-                                ${esc(r.fulfillment || 'Not specified')}
+                                ${esc(String(r.notes||'').startsWith('SIGNAGE QUOTATION\n') ? 'See installation requirements below' : (r.fulfillment || 'Not specified'))}
                             </div>
                             ${r.notes ? `
                                 <div class="order-notes">
@@ -3484,7 +3526,31 @@ async function init() {
     categories();
     renderCart();
 }
+// Signage uses a dedicated, unpriced catalog service and the existing submit API.
+$('signageForm').elements.deadline.min=dateKey(new Date());
+$('signageForm').onsubmit=async e=>{
+ e.preventDefault(); if(submittingOrder)return;
+ const f=e.target,d=new FormData(f),file=d.get('artwork');
+ const service=products.find(p=>p.active && p.name==='Custom Signage Quotation' && p.category==='Signage' && Number(p.moq)===1 && priceFor(p,Number(d.get('quantity')))===null);
+ if(!service){message('signageStatus','Online signage quotation is temporarily unavailable. Please contact us on Messenger.',true);return;}
+ if(file?.size&&(file.size>3*1024*1024||!['application/pdf','image/png','image/jpeg'].includes(file.type))){message('signageStatus','Choose a PDF, PNG or JPEG up to 3 MB.',true);return;}
+ const notes=['SIGNAGE QUOTATION','Type: '+d.get('type'),'Dimensions: '+(d.get('width')||'TBD')+' x '+(d.get('height')||'TBD')+' '+d.get('unit'),'Material: '+(d.get('material')||'To be advised'),'Illumination: '+d.get('lighting'),'Installation: '+d.get('installation'),'Location: '+d.get('location'),'Requirements: '+d.get('details')].join('\n');
+ const payload=new FormData(); for(const k of ['name','company','email','phone','deadline','consent','artwork'])payload.set(k,d.get(k));
+ payload.set('notes',notes);payload.set('fulfillment','Pickup');payload.set('delivery_address','');payload.set('payment_method','To be confirmed');
+ payload.set('items',JSON.stringify([{product_id:service.id,name:service.name,quantity:Number(d.get('quantity')),color:'',branding:'Recommend a method',notes:''}]));
+ submittingOrder=true;const controls=[...f.querySelectorAll('input,select,textarea,button')];controls.forEach(c=>c.disabled=true);message('signageStatus','Submitting quotation request…');
+ try{const result=await api('submit',payload);if(!result?.reference)throw Error('Missing reference. Contact ADS Empire before retrying.');f.reset();$('proofOrder').value=result.reference;message('signageStatus','Quotation request received! Reference: '+result.reference+'. Our team will contact you.');if(staff)renderAdmin();}catch(err){message('signageStatus',err.message,true);}finally{submittingOrder=false;controls.forEach(c=>c.disabled=false);}
+};
+
 init();
+
+function openPayment(reference){$('proofOrder').value=reference||'';$('store').hidden=false;$('admin').hidden=true;storeFlow(false);$('payment').scrollIntoView({behavior:'smooth'});}
+async function copyPaymentText(value,status){try{await navigator.clipboard.writeText(value);$(status).textContent='Copied.';}catch(e){$(status).textContent='Copy unavailable. Please select and copy the text manually.';}}
+$('copyBank').onclick=()=>copyPaymentText('052-7-05252384-9','bankCopyStatus');
+$('proofDate').max=dateKey(new Date());
+$('proofForm').onsubmit=e=>{e.preventDefault();$('proofMessage').value=['ADS Empire — Metrobank payment proof','Order / quotation: '+$('proofOrder').value.trim(),'Customer / company: '+$('proofName').value.trim(),'Amount paid: PHP '+Number($('proofAmount').value).toFixed(2),'Payment date: '+$('proofDate').value,'Transaction reference: '+$('proofTransaction').value.trim(),'Receipt attached separately in Messenger. Please verify my payment.'].join('\n');$('proofReady').hidden=false;$('proofStatus').textContent='Copy this message, open Messenger, paste it and attach your receipt. Nothing has been sent yet.';};
+$('proofForm').addEventListener('input',()=>{$('proofReady').hidden=true;});
+$('copyProof').onclick=()=>copyPaymentText($('proofMessage').value,'proofStatus');
 </script>
 </body>
 </html>
