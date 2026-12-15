@@ -8,7 +8,7 @@
 /* ==================================================
    ADS EMPIRE CORPORATION
    CORPORATE GIVEAWAYS ORDERING SYSTEM
-   VERSION 2.1 — E-COMMERCE PRICING AND CHECKOUT
+   VERSION 2.3 — FRONTEND REVISION (BACKEND VALIDATION REQUIRED)
    ================================================== */
 :root {
     --ink: #101114;
@@ -1119,6 +1119,18 @@ tbody tr:hover {
 .summary-block,#cartSummary{padding:14px;background:#f7f8fa;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
 .cartline img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#f4f5f7}
 .cartline .quantity{max-width:110px}.price-label{font-size:18px;font-weight:800}.card .buy-now{margin-top:0}.finance-box{margin-top:12px;background:#f7f8fa;padding:12px;border-radius:8px;font-size:13px}.finance-box button{font-size:12px;padding:7px 9px;margin-top:6px}.finance-box p{margin:4px 0}.cartline .cart-info{flex:3}.cartline .cart-image{flex:0 0 76px}.card .primary{margin-top:auto}
+
+/* V2.3 customer experience */
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.service-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:20px}
+.service-links a{display:block;background:white;border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;box-shadow:var(--shadow)}
+.service-links a:hover{border-color:var(--cyan)}
+.service-links strong{display:block;font-size:18px;margin:8px 0}
+.payment-guide{background:#f5f6f8;border-radius:10px;padding:16px;margin:16px 0}
+#signageResult{border-left:4px solid var(--green)}
+#proofPreview{max-width:100%;max-height:220px;object-fit:contain;margin:12px 0}
+#modeNotice:empty{display:none}
+@media(max-width:650px){.hero-actions a{width:100%;text-align:center}.messenger-float{bottom:calc(12px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:40px}}
 </style>
 </head>
 <body>
@@ -1163,13 +1175,21 @@ tbody tr:hover {
                 Corporate giveaways and custom signage solutions for your business.
                 Shop customized products, add items to your cart and check out. Final pricing is subject to confirmation.
             </p>
-            <a
+            <div class="hero-actions"><a
                 href="#products"
                 class="hero-button primary"
             >
                 Browse Products →
             </a>
-            <a href="#signage" class="hero-button outline">Request Signage Quotation</a>
+            <a href="#signage" class="hero-button outline">Request Signage Quotation</a></div>
+        </div>
+    </section>
+    <section class="container" aria-label="Customer services">
+        <span class="tag">How can we help?</span><h2>Choose your service</h2>
+        <div class="service-links">
+        <a href="#products"><span class="tag">01 · Shop</span><strong>Corporate giveaways</strong><span class="muted">Browse products, customize and request an order.</span></a>
+        <a href="#signage"><span class="tag">02 · Request</span><strong>Custom signage</strong><span class="muted">Submit dimensions, location and reference artwork.</span></a>
+        <a href="#payment"><span class="tag">03 · Pay</span><strong>Payment center</strong><span class="muted">After confirmation, prepare and send your Metrobank receipt.</span></a>
         </div>
     </section>
     <!-- PRODUCT CATALOG -->
@@ -1217,7 +1237,7 @@ tbody tr:hover {
 <label>Logo or reference design (optional, PDF / PNG / JPEG, up to 3 MB)<input name="artwork" type="file" accept=".pdf,.png,.jpg,.jpeg"></label>
 <label class="check"><input name="consent" type="checkbox" required> I agree that ADS Empire may use these details to respond to my quotation request. See the privacy notice below.</label>
 <button class="primary" type="submit">Submit quotation request</button><p id="signageStatus" class="status" role="status"></p>
-</form></div></section>
+</form><div id="signageResult" class="panel" hidden><h3>Quotation request received</h3><p>Reference: <strong id="signageReference"></strong></p><p>Keep this reference. Wait for our staff to confirm pricing before paying.</p><button type="button" id="copySignage">Copy reference</button> <a class="contact-button messenger-contact" href="https://m.me/104503404815770" target="_blank" rel="noopener noreferrer">Follow up on Messenger</a><p id="signageCopyStatus" role="status"></p></div></div></section>
     <!-- HOW TO ORDER -->
     <section class="container">
         <h2>How to order</h2>
@@ -1364,6 +1384,7 @@ tbody tr:hover {
 <p>Account name: <b>Ads Empire Corp.</b></p><p>Account number: <b>052-7-05252384-9</b></p>
 <button type="button" id="copyBank">Copy account number</button><p id="bankCopyStatus" role="status"></p>
 </div>
+<div class="payment-guide"><b>Payment instructions</b><ol><li>Wait for your confirmed amount from ADS Empire.</li><li>Transfer through Metrobank using the confirmed account details.</li><li>Prepare your payment message and attach the receipt in Messenger.</li><li>Wait for staff verification.</li></ol></div>
 <h3>Send proof of payment</h3>
 <p>Enter your payment details, copy the message, then open Messenger and attach your bank receipt or screenshot. Do not share passwords, PINs or OTPs.</p>
 <form id="proofForm">
@@ -1372,6 +1393,7 @@ tbody tr:hover {
 <label>Amount paid (PHP)<input id="proofAmount" type="number" min="0.01" step="0.01" required></label>
 <label>Payment date<input id="proofDate" type="date" required></label>
 <label>Bank transaction reference<input id="proofTransaction" required maxlength="100"></label>
+<label>Receipt preview (optional, PNG / JPEG, up to 3 MB)<input type="file" id="proofFile" accept="image/png,image/jpeg"></label><p class="muted">Preview only. This file stays on your device; attach it separately in Messenger.</p><img id="proofPreview" alt="Selected receipt preview" hidden><p id="proofFileStatus" role="status"></p>
 <button type="submit" class="primary">Prepare payment message</button>
 </form>
 <div id="proofReady" hidden style="margin-top:16px"><label>Message to send<textarea id="proofMessage" rows="7" readonly></textarea></label><button type="button" id="copyProof">Copy payment message</button> <a class="contact-button messenger-contact" href="https://m.me/104503404815770" target="_blank" rel="noopener noreferrer">Open Messenger &amp; attach receipt</a><p id="proofStatus" role="status"></p></div>
@@ -1467,7 +1489,7 @@ tbody tr:hover {
     <div class="dashboard-heading">
         <div>
             <span class="dashboard-version">
-                ORDERING SYSTEM V2.1
+                ORDERING SYSTEM V2.3 · FRONTEND
             </span>
             <h2>Staff dashboard</h2>
         </div>
@@ -2595,7 +2617,7 @@ function renderArtwork(r) {
 /* ==================================================
    RENDER FILTERED ORDER TABLE
    ================================================== */
-function renderFinance(r){const payments=Array.isArray(r.payments)?r.payments:[];const paid=payments.reduce((a,p)=>a+Math.round(Number(p.amount)*100),0)/100;const balance=r.confirmed_total==null?null:Math.round((Number(r.confirmed_total)-paid)*100)/100;return `<div class="finance-box"><p>Estimated subtotal: ${money(r.estimated_subtotal)}</p><p>Confirmed total: ${money(r.confirmed_total)}</p><p>Verified payments: ${money(paid)}</p><p>Balance: ${money(balance)}</p><p><b>${r.confirmed_total==null?'Awaiting final price':balance===0?'Fully paid / settled':paid>0?'Partially paid':'Unpaid'}</b></p>${payments.map(p=>`<p>${money(p.amount)} · ${esc(p.method)} · ${esc(p.reference)}</p>`).join('')}<button data-finance="${esc(r.id)}" data-kind="total" ${r.status==='Cancelled'?'disabled':''}>Set confirmed total</button> <button data-finance="${esc(r.id)}" data-kind="payment" ${r.status==='Cancelled'||r.confirmed_total==null?'disabled':''}>Record verified payment</button></div>`;}
+function renderFinance(r){const payments=Array.isArray(r.payments)?r.payments:[];const paid=payments.reduce((a,p)=>a+Math.round(Number(p.amount)*100),0)/100;const balance=r.confirmed_total==null?null:Math.round((Number(r.confirmed_total)-paid)*100)/100;return `<div class="finance-box"><p>Estimated subtotal: ${money(r.estimated_subtotal)}</p><p>Confirmed total: ${money(r.confirmed_total)}</p><p>Verified payments: ${money(paid)}</p><p>Balance: ${money(balance)}</p><p><b>${r.confirmed_total==null?'Awaiting final price':balance<0?'Overpaid — review required':balance===0?'Fully paid / settled':paid>0?'Partially paid':'Unpaid'}</b></p>${payments.map(p=>`<p>${money(p.amount)} · ${esc(p.method)} · ${esc(p.reference)}</p>`).join('')}<button data-finance="${esc(r.id)}" data-kind="total" ${r.status==='Cancelled'?'disabled':''}>Set confirmed total</button> <button data-finance="${esc(r.id)}" data-kind="payment" ${r.status==='Cancelled'||r.confirmed_total==null?'disabled':''}>Record verified payment</button></div>`;}
 $('orders').onclick=async e=>{const b=e.target.closest('[data-finance]');if(!b||!staff||financeBusy||loadingAdmin||updatingStatus||savingProduct)return;const r=requests.find(x=>x.id===b.dataset.finance);if(!r)return;let payload={id:r.id};if(b.dataset.kind==='total'){const total=prompt('Enter customer-approved final total including applicable fees and taxes (PHP):',r.confirmed_total??'');if(total===null||!/^\d+(?:\.\d{1,2})?$/.test(total.trim()))return;payload.total=total.trim();if(!confirm('Save the confirmed final amount?'))return;}else{const amount=prompt('Verified payment amount (PHP):');if(amount===null||!/^\d+(?:\.\d{1,2})?$/.test(amount.trim())||Number(amount)<=0)return;const method=prompt('Method: Bank Transfer, GCash, Maya, Cash, Check, or Other','Bank Transfer');if(!['Bank Transfer','GCash','Maya','Cash','Check','Other'].includes(method))return;const reference=prompt('Unique payment receipt / transaction reference (no banking credentials):');if(!reference?.trim())return;payload={...payload,amount:amount.trim(),method,reference:reference.trim()};if(!confirm('Record this already verified payment? This does not collect money.'))return;}financeBusy=true;b.disabled=true;try{await api('finance',payload);await renderAdmin();if(staff)message('adminStatus','Financial record saved.');}catch(err){if(!handleSessionError(err))message('adminStatus',err.message,true);}finally{financeBusy=false;b.disabled=false;}};
 function renderOrders() {
     if (!staff) return;
@@ -3531,6 +3553,7 @@ $('signageForm').elements.deadline.min=dateKey(new Date());
 $('signageForm').onsubmit=async e=>{
  e.preventDefault(); if(submittingOrder)return;
  const f=e.target,d=new FormData(f),file=d.get('artwork');
+ $('signageResult').hidden=true; if(d.get('deadline')&&d.get('deadline')<dateKey(new Date())){message('signageStatus','Choose a target date today or later.',true);return;}
  const service=products.find(p=>p.active && p.name==='Custom Signage Quotation' && p.category==='Signage' && Number(p.moq)===1 && priceFor(p,Number(d.get('quantity')))===null);
  if(!service){message('signageStatus','Online signage quotation is temporarily unavailable. Please contact us on Messenger.',true);return;}
  if(file?.size&&(file.size>3*1024*1024||!['application/pdf','image/png','image/jpeg'].includes(file.type))){message('signageStatus','Choose a PDF, PNG or JPEG up to 3 MB.',true);return;}
@@ -3539,18 +3562,24 @@ $('signageForm').onsubmit=async e=>{
  payload.set('notes',notes);payload.set('fulfillment','Pickup');payload.set('delivery_address','');payload.set('payment_method','To be confirmed');
  payload.set('items',JSON.stringify([{product_id:service.id,name:service.name,quantity:Number(d.get('quantity')),color:'',branding:'Recommend a method',notes:''}]));
  submittingOrder=true;const controls=[...f.querySelectorAll('input,select,textarea,button')];controls.forEach(c=>c.disabled=true);message('signageStatus','Submitting quotation request…');
- try{const result=await api('submit',payload);if(!result?.reference)throw Error('Missing reference. Contact ADS Empire before retrying.');f.reset();$('proofOrder').value=result.reference;message('signageStatus','Quotation request received! Reference: '+result.reference+'. Our team will contact you.');if(staff)renderAdmin();}catch(err){message('signageStatus',err.message,true);}finally{submittingOrder=false;controls.forEach(c=>c.disabled=false);}
+ try{const result=await api('submit',payload);if(!result?.reference)throw Error('Missing reference. Contact ADS Empire before retrying.');f.reset();$('proofOrder').value=result.reference;$('proofReady').hidden=true;$('signageReference').textContent=result.reference;$('signageResult').hidden=false;message('signageStatus','Quotation request received! Reference: '+result.reference+'. Our team will contact you.');if(staff)renderAdmin();}catch(err){message('signageStatus',err.message,true);}finally{submittingOrder=false;controls.forEach(c=>c.disabled=false);}
 };
 
 init();
 
-function openPayment(reference){$('proofOrder').value=reference||'';$('store').hidden=false;$('admin').hidden=true;storeFlow(false);$('payment').scrollIntoView({behavior:'smooth'});}
+function openPayment(reference){$('proofOrder').value=reference||'';$('proofReady').hidden=true;$('store').hidden=false;$('admin').hidden=true;storeFlow(false);$('payment').scrollIntoView({behavior:'smooth'});}
 async function copyPaymentText(value,status){try{await navigator.clipboard.writeText(value);$(status).textContent='Copied.';}catch(e){$(status).textContent='Copy unavailable. Please select and copy the text manually.';}}
 $('copyBank').onclick=()=>copyPaymentText('052-7-05252384-9','bankCopyStatus');
 $('proofDate').max=dateKey(new Date());
-$('proofForm').onsubmit=e=>{e.preventDefault();$('proofMessage').value=['ADS Empire — Metrobank payment proof','Order / quotation: '+$('proofOrder').value.trim(),'Customer / company: '+$('proofName').value.trim(),'Amount paid: PHP '+Number($('proofAmount').value).toFixed(2),'Payment date: '+$('proofDate').value,'Transaction reference: '+$('proofTransaction').value.trim(),'Receipt attached separately in Messenger. Please verify my payment.'].join('\n');$('proofReady').hidden=false;$('proofStatus').textContent='Copy this message, open Messenger, paste it and attach your receipt. Nothing has been sent yet.';};
+$('proofForm').onsubmit=e=>{e.preventDefault();if(!['proofOrder','proofName','proofTransaction'].every(id=>$(id).value.trim())){alert('Enter the required payment details.');return;}if($('proofDate').value>dateKey(new Date())){alert('Payment date cannot be in the future.');return;}$('proofMessage').value=['ADS Empire — Metrobank payment proof','Order / quotation: '+$('proofOrder').value.trim(),'Customer / company: '+$('proofName').value.trim(),'Amount paid: PHP '+Number($('proofAmount').value).toFixed(2),'Payment date: '+$('proofDate').value,'Transaction reference: '+$('proofTransaction').value.trim(),'Receipt attached separately in Messenger. Please verify my payment.'].join('\n');$('proofReady').hidden=false;$('proofStatus').textContent='Copy this message, open Messenger, paste it and attach your receipt. Nothing has been sent yet.';};
 $('proofForm').addEventListener('input',()=>{$('proofReady').hidden=true;});
 $('copyProof').onclick=()=>copyPaymentText($('proofMessage').value,'proofStatus');
+$('copySignage').onclick=()=>copyPaymentText($('signageReference').textContent,'signageCopyStatus');
+let receiptURL=null;
+$('proofFile').onchange=()=>{if(receiptURL)URL.revokeObjectURL(receiptURL);receiptURL=null;$('proofPreview').hidden=true;$('proofPreview').removeAttribute('src');$('proofFileStatus').textContent='';const f=$('proofFile').files[0];if(!f)return;if(!['image/png','image/jpeg'].includes(f.type)||!f.size||f.size>3*1024*1024){$('proofFile').value='';$('proofFileStatus').textContent='Choose a PNG or JPEG receipt up to 3 MB.';return;}receiptURL=URL.createObjectURL(f);$('proofPreview').src=receiptURL;$('proofPreview').hidden=false;$('proofFileStatus').textContent='Receipt selected for local preview only. Attach the original in Messenger.';};
+function syncRoute(){if(submittingOrder)return;const hash=location.hash;if(hash==='#admin'){openAdmin();return;}const section=document.getElementById(hash.slice(1));if(section&&$('store').contains(section)&&section!==$('cart')){$('store').hidden=false;$('admin').hidden=true;storeFlow(false);section.scrollIntoView();}}
+window.addEventListener('hashchange',syncRoute);
+if(location.hash==='#admin')openAdmin();
 </script>
 </body>
 </html>
